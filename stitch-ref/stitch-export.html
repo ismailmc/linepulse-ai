@@ -1,0 +1,1741 @@
+<!-- LinePulse AI — Autonomous Industrial OS for CNC Machining -->
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>LinePulse AI — Autonomous CNC Predictive Maintenance &amp; Schedule Recovery</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-tertiary-fixed-variant": "#004e5c", "surface-bright": "#f8f9ff", "inverse-surface": "#273140", "surface-container-high": "#dfe9fc", "primary-container": "#151b2a", "surface-variant": "#d9e3f6", "on-primary-container": "#7d8496", "inverse-on-surface": "#ebf1ff", "secondary": "#006c49", "inverse-primary": "#c0c6da", "on-surface": "#121c2a", "surface-container-lowest": "#ffffff", "on-secondary-container": "#00714d", "on-background": "#121c2a", "primary-fixed-dim": "#c0c6da", "on-tertiary": "#ffffff", "error": "#ba1a1a", "outline-variant": "#c6c6cc", "primary-fixed": "#dce2f6", "secondary-container": "#6cf8bb", "surface-container": "#e6eeff", "on-secondary-fixed-variant": "#005236", "tertiary-container": "#001f26", "on-error": "#ffffff", "on-tertiary-fixed": "#001f26", "background": "#f8f9ff", "tertiary-fixed": "#acedff", "on-secondary": "#ffffff", "surface-container-low": "#eff3ff", "surface": "#f8f9ff", "on-secondary-fixed": "#002113", "surface-container-highest": "#d9e3f6", "secondary-fixed": "#6ffbbe", "surface-tint": "#585e6f", "on-error-container": "#93000a", "error-container": "#ffdad6", "surface-dim": "#d0daee", "tertiary-fixed-dim": "#4cd7f6", "on-primary-fixed-variant": "#404757", "secondary-fixed-dim": "#4edea3", "on-primary": "#ffffff", "on-surface-variant": "#45474c", "primary": "#000000", "on-tertiary-container": "#0090a9", "on-primary-fixed": "#151b2a", "outline": "#76777d", "tertiary": "#000000" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "space-sm": "0.5rem", "space-lg": "1.5rem", "margin": "2rem", "space-xs": "0.25rem", "margin-desktop": "3rem", "space-xl": "2.5rem", "margin-mobile": "1rem", "gutter": "1.5rem", "gutter-sm": "1rem", "gutter-lg": "2rem", "space-md": "1rem" }, "fontFamily": { "display-mobile": [ "Space Grotesk" ], "headline-lg": [ "Space Grotesk" ], "code-md": [ "JetBrains Mono" ], "headline-sm": [ "Space Grotesk" ], "label-caps": [ "JetBrains Mono" ], "display": [ "Space Grotesk" ], "body-sm": [ "Hanken Grotesk" ], "headline-md": [ "Space Grotesk" ], "code-lg": [ "JetBrains Mono" ], "headline-lg-mobile": [ "Space Grotesk" ], "body-lg": [ "Hanken Grotesk" ], "body-md": [ "Hanken Grotesk" ] }, "fontSize": { "display-mobile": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "code-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "-0.01em", "fontWeight": "500" } ], "headline-sm": [ "18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "500" } ], "label-caps": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "600" } ], "display": [ "44px", { "lineHeight": "52px", "letterSpacing": "-0.03em", "fontWeight": "600" } ], "body-sm": [ "13px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400" } ], "headline-md": [ "22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "500" } ], "code-lg": [ "14px", { "lineHeight": "20px", "letterSpacing": "-0.02em", "fontWeight": "500" } ], "headline-lg-mobile": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "body-lg": [ "16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "400" } ], "body-md": [ "14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" } ] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-fixed"><header class="fixed top-0 left-0 w-full z-50 px-gutter-sm md:px-gutter lg:px-gutter-lg pointer-events-none"><div class="h-24 max-w-7xl mx-auto flex items-center justify-between pointer-events-auto"><div class="w-full bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_12px_32px_-4px_rgba(11,18,32,0.06),0_4px_12px_-2px_rgba(11,18,32,0.02)] rounded-full px-6 py-3.5 flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-inner"><svg class="w-4 h-4 text-on-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M2 12h4l3-7 4 14 3-7h6"></path></svg></div><a class="flex items-center gap-2 group" data-path="platform" href="#"><span class="font-headline-sm text-headline-sm text-primary font-semibold tracking-tight">LinePulse</span><span class="font-label-caps text-label-caps px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant uppercase">v3.6 OS</span></a></div><nav class="hidden xl:flex items-center gap-1" data-active-classes="bg-surface-container-high text-on-surface font-medium rounded-full"><a aria-current="page" class="px-4 py-2 transition-all bg-surface-container-high text-on-surface font-medium rounded-full" data-path="platform" href="#">Platform</a><a class="px-4 py-2 rounded-full font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="causal-twin" href="#">Causal Twin</a><a class="px-4 py-2 rounded-full font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="8d-compliance" href="#">8D Compliance</a><a class="px-4 py-2 rounded-full font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="roi-calculator" href="#">ROI Calculator</a><a class="px-4 py-2 rounded-full font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="pithampur-case-study" href="#">Pithampur Case Study</a></nav><div class="flex items-center gap-3"><a class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-body-sm text-body-sm font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="live-control-tower" href="#"><span>Launch Live Control Tower</span><span class="material-symbols-outlined text-[16px]">north_east</span></a><a class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-primary hover:bg-surface-variant text-on-primary hover:text-on-surface transition-all active:scale-[0.98] shadow-sm" data-path="book-plant-pilot" href="#"><span class="font-body-sm text-body-sm font-medium">Book Plant Pilot</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="w-full pt-24 bg-surface min-h-[calc(100vh-28rem)]"><div class="flex flex-col w-full">
+<!-- HERO SECTION -->
+<section class="relative w-full max-w-7xl mx-auto px-gutter-sm md:px-gutter lg:px-gutter-lg pt-12 pb-20 overflow-visible">
+<!-- Ambient Ceramic Glow Background -->
+<div class="absolute -top-16 left-1/2 -translate-x-1/2 w-[850px] h-[450px] bg-gradient-to-tr from-secondary-container/20 via-surface-container-high/40 to-surface-bright blur-[110px] pointer-events-none -z-10 rounded-full"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+<!-- Left Column: Copy & Authority Triggers -->
+<div class="lg:col-span-6 flex flex-col items-start gap-6">
+<!-- Eyebrow Pill -->
+<div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface-container-lowest shadow-[0_4px_16px_-2px_rgba(11,18,32,0.04)] border border-white">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+</span>
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider">Zero-Hardware Industrial OS</span>
+<span class="text-outline-variant font-label-caps text-label-caps">•</span>
+<span class="font-label-caps text-label-caps text-secondary font-semibold uppercase tracking-wider">Built for Bharat MSMEs &amp; Tier-2 Auto</span>
+</div>
+<!-- Main Headline -->
+<div class="flex flex-col">
+<h1 class="font-display text-display lg:text-[54px] lg:leading-[60px] text-on-surface font-semibold tracking-tight">
+            Zero Unplanned Downtime.<br/>
+<span class="text-outline">Zero Missed OEM SLAs.</span>
+</h1>
+</div>
+<!-- Subheadline -->
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl leading-relaxed">
+          LinePulse ingests edge CNC sensor telemetry and controller logs via non-invasive MTConnect/OPC-UA. When tool vibration drifts, our 120ms Google OR-Tools CP-SAT engine instantly reroutes critical work orders and auto-drafts 100% compliant IATF 16949 8D audit dossiers before the shift ends.
+        </p>
+<!-- CTAs -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto pt-2">
+<a class="group relative inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-primary text-on-primary hover:bg-surface-variant hover:text-on-surface transition-all duration-300 shadow-[0_12px_28px_-6px_rgba(11,18,32,0.24)] hover:shadow-lg active:scale-[0.98]" data-path="book-plant-pilot" href="#">
+<span class="font-headline-sm text-headline-sm font-semibold">Book 14-Day Plant Pilot</span>
+<span class="material-symbols-outlined text-[20px] transition-transform group-hover:translate-x-1">arrow_forward</span>
+</a>
+<a class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-all duration-300 shadow-[0_8px_20px_-4px_rgba(11,18,32,0.05)] border border-white active:scale-[0.98]" data-path="live-control-tower" href="#">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-fixed-dim shadow-[0_0_10px_rgba(78,222,163,0.8)] animate-pulse"></span>
+<span class="font-headline-sm text-headline-sm font-medium">Explore Live Control Tower</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">north_east</span>
+</a>
+</div>
+<p class="font-code-md text-code-md text-on-surface-variant">✓ Zero CapEx required  •  Non-invasive deployment in 48 hours  •  ISO 27001 Certified</p>
+<!-- Micro Proof Strip -->
+<div class="w-full pt-4 mt-2">
+<div class="grid grid-cols-3 gap-3 p-4 rounded-2xl bg-surface-container-low shadow-[inset_0_1px_3px_rgba(11,18,32,0.02)]">
+<div class="flex flex-col">
+<span class="font-code-lg text-code-lg text-on-surface font-semibold">120ms</span>
+<span class="font-code-md text-code-md text-on-surface-variant">CP-SAT Dispatch</span>
+</div>
+<div class="flex flex-col">
+<span class="font-code-lg text-code-lg text-secondary font-semibold">₹18L–₹35L/yr</span>
+<span class="font-code-md text-code-md text-on-surface-variant">Saved Per Plant</span>
+</div>
+<div class="flex flex-col">
+<span class="font-code-lg text-code-lg text-on-surface font-semibold">100% Ready</span>
+<span class="font-code-md text-code-md text-on-surface-variant">IATF 16949 Audits</span>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-3.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider">
+              Adopted across 48+ CNC clusters in Pithampur, Sanand, Manesar, Pune &amp; Rajkot
+            </span>
+</div>
+</div>
+</div>
+<!-- Right Column: Tactile Ceramic Machine Display -->
+<div class="lg:col-span-6 relative flex justify-center">
+<!-- Main Ceramic Tray Housing -->
+<div class="relative w-full max-w-lg rounded-3xl bg-surface-container-lowest p-5 shadow-[0_24px_50px_-12px_rgba(11,18,32,0.08),0_4px_16px_-2px_rgba(11,18,32,0.02)] border border-white">
+<!-- Machine Viewport Card -->
+<div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-surface-container-low flex items-center justify-center">
+<img alt="LinePulse AI Edge Causal Kinematic Twin running predictive telemetry on a 5-axis precision CNC machine" class="w-full h-full object-cover object-center transform scale-[1.03] transition-transform duration-700 hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA1OgG1qk4DjUBkwoqtl3780Rq3k9iBpBL4L1jP76PSB8bs5fK4vp5R5q7NzJ7XT6haW8BgZQHoyvZiqlFvzFb8rePfrvDWOMf5bXombK72zM-SS14248h4pjSOHTHS4ndRaZBkirDk0qh_K_BTHH8F1Uw3UQkPOjNw4NOCKL-fJ4FEnSRgdRC6qrty9_jEY6dtPRbT-DB1rhFxf-SmT6SVSNI6CFWSAOD0-z2zbim"/>
+<!-- Scanline / Telemetry Grid Overlay (Micro Subtle) -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/60 via-transparent to-transparent pointer-events-none"></div>
+<!-- Top Header Inside Ceramic Box -->
+<div class="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md shadow-sm border border-white/60">
+<span class="w-2 h-2 rounded-full bg-secondary animate-ping"></span>
+<span class="font-code-md text-code-md text-on-surface font-semibold">FANUC ROBODRILL α-D21LiB5</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary font-code-md text-code-md shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-secondary-fixed">sensors</span>
+<span>EDGE NODE ACTIVE</span>
+</div>
+</div>
+<!-- Floating Micro Telemetry 1 (Top Right Overlay) -->
+<div class="absolute top-16 right-4 p-3.5 rounded-2xl bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_12px_32px_-4px_rgba(11,18,32,0.12)] border border-white flex flex-col gap-1 w-52 pointer-events-auto transform hover:-translate-y-0.5 transition-transform">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Spindle #04 Load</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container font-code-md text-code-md font-semibold">14,200 RPM</span>
+</div>
+<div class="flex items-baseline justify-between mt-1">
+<span class="font-code-lg text-code-lg text-on-surface font-semibold">78.4% Wear</span>
+<span class="font-code-md text-code-md text-outline">Lim 80.0%</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mt-1">
+<div class="bg-secondary h-full rounded-full transition-all duration-1000" style="width: 78.4%"></div>
+</div>
+</div>
+<!-- Floating Micro Telemetry 2 (Bottom Left Redispatch Card) -->
+<div class="absolute bottom-4 left-4 p-3.5 rounded-2xl bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_12px_32px_-4px_rgba(11,18,32,0.12)] border border-white flex flex-col gap-1.5 max-w-xs pointer-events-auto transform hover:-translate-y-0.5 transition-transform">
+<div class="flex items-center gap-2">
+<span class="flex h-5 w-5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed items-center justify-center font-code-md text-code-md">⚡</span>
+<span class="font-label-caps text-label-caps text-on-surface font-semibold uppercase">Dynamic Re-dispatch: 120ms</span>
+</div>
+<p class="font-code-md text-code-md text-on-surface-variant leading-snug">
+                Shifted <span class="text-on-surface font-semibold">420 Gear Blanks</span> from <span class="line-through text-outline">CNC-02</span> → <span class="text-secondary font-semibold">CNC-03</span>
+</p>
+<div class="inline-flex items-center gap-1.5 pt-0.5 text-secondary font-code-md text-code-md">
+<span class="material-symbols-outlined text-[15px]">verified_user</span>
+<span>Zero Late Penalty Incurred</span>
+</div>
+</div>
+</div>
+<!-- Tray Sub-Strip / Machine Status Bar -->
+<div class="mt-4 pt-3 flex items-center justify-between px-2">
+<div class="flex items-center gap-3">
+<div class="w-2.5 h-2.5 rounded-full bg-secondary"></div>
+<span class="font-code-md text-code-md text-on-surface font-medium">Spindle Vibration RMS: 0.124 mm/s²</span>
+</div>
+<div class="inline-flex items-center gap-1 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wide">
+<span>IATF 16949 Audit Lock: Active</span>
+<span class="material-symbols-outlined text-[14px] text-secondary">lock</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- THE 3-STEP BENTO ARCHITECTURE GRID -->
+<section class="w-full bg-surface-container-low/70 py-20 px-gutter-sm md:px-gutter lg:px-gutter-lg">
+<div class="max-w-7xl mx-auto flex flex-col gap-12">
+<!-- Section Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="flex flex-col gap-2 max-w-2xl">
+<span class="font-label-caps text-label-caps text-secondary uppercase font-semibold tracking-wider">Autonomous Causal Workflow</span>
+<h2 class="font-headline-lg text-headline-lg lg:text-[38px] lg:leading-[46px] text-on-surface font-semibold tracking-tight">
+            The Three Engines Behind Zero-Defect Machining
+          </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+            A continuous sub-second loop uniting high-frequency kinematic physics, combinatorial schedule optimization, and zero-touch IATF compliance dossiers.
+          </p>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-code-md text-code-md px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-medium">Architecture v3.6.4</span>
+</div>
+</div>
+<!-- Bento Cards: 3 Columns -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- CARD 1: Causal Predictive Watcher -->
+<div class="flex flex-col justify-between p-7 rounded-3xl bg-surface-container-lowest shadow-[0_12px_32px_-4px_rgba(11,18,32,0.03)] border border-white transition-all duration-300 hover:shadow-[0_16px_40px_-6px_rgba(11,18,32,0.06)] hover:-translate-y-1">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<span class="font-code-md text-code-md px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-medium">STEP 01</span>
+<span class="material-symbols-outlined text-secondary text-[24px]">graphic_eq</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-md text-headline-md text-on-surface font-semibold">Causal Predictive Watcher</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sub-micron harmonic vibration &amp; thermal deflection analytics.</p>
+</div>
+<!-- Stylized Waveform Graphic Card -->
+<div class="p-4 rounded-2xl bg-surface-container-low flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-code-md text-code-md text-on-surface font-medium">Harmonic Signature</span>
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-semibold">DRIFT DETECTED</span>
+</div>
+<!-- SVG Waveform -->
+<div class="w-full h-20 flex items-center justify-center">
+<svg class="w-full h-full text-secondary" fill="none" preserveaspectratio="none" viewbox="0 0 300 80">
+<path d="M0 40 Q 20 20, 40 40 T 80 40 T 120 40 T 160 30 T 180 60 T 200 15 T 220 65 T 240 20 T 260 55 T 280 35 T 300 40" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<line stroke="#ba1a1a" stroke-dasharray="4 4" stroke-width="1.2" x1="0" x2="300" y1="18" y2="18"></line>
+<text class="font-code-md text-[9px]" fill="#ba1a1a" x="4" y="14">CRITICAL WEAR THRESHOLD</text>
+</svg>
+</div>
+<!-- SHAP Feature Bars -->
+<div class="flex flex-col gap-1.5 pt-2">
+<span class="font-label-caps text-label-caps uppercase text-outline">Top SHAP Root Causes</span>
+<div class="flex items-center justify-between font-code-md text-code-md">
+<span class="text-on-surface">Z-Spindle Vib RMS</span>
+<span class="text-secondary font-semibold">48%</span>
+</div>
+<div class="w-full bg-surface-container h-1 rounded-full">
+<div class="bg-secondary h-full rounded-full" style="width: 48%"></div>
+</div>
+<div class="flex items-center justify-between font-code-md text-code-md pt-1">
+<span class="text-on-surface">Coolant Cavitation</span>
+<span class="text-on-surface-variant font-semibold">31%</span>
+</div>
+<div class="w-full bg-surface-container h-1 rounded-full">
+<div class="bg-outline h-full rounded-full" style="width: 31%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-5 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-code-md text-code-md text-on-surface-variant">Flagged 38 mins prior to spindle thermal lockup</span>
+</div>
+</div>
+<!-- CARD 2: OR-Tools Schedule Recovery -->
+<div class="flex flex-col justify-between p-7 rounded-3xl bg-surface-container-lowest shadow-[0_12px_32px_-4px_rgba(11,18,32,0.03)] border border-white transition-all duration-300 hover:shadow-[0_16px_40px_-6px_rgba(11,18,32,0.06)] hover:-translate-y-1">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<span class="font-code-md text-code-md px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-medium">STEP 02</span>
+<span class="material-symbols-outlined text-secondary text-[24px]">alt_route</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-md text-headline-md text-on-surface font-semibold">OR-Tools Schedule Recovery</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Constraint programming (CP-SAT) dynamic plant line rebalancing.</p>
+</div>
+<!-- Stylized Node Routing Graph -->
+<div class="p-4 rounded-2xl bg-surface-container-low flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-code-md text-code-md text-on-surface font-medium">Job: #BP-8812 (Maruti Axles)</span>
+<span class="font-code-md text-code-md px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-semibold">118ms Solver</span>
+</div>
+<!-- Flow Nodes -->
+<div class="relative py-2 flex flex-col gap-2.5">
+<!-- Node 1: Failing CNC -->
+<div class="flex items-center justify-between p-2 rounded-xl bg-surface-container-lowest opacity-60">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-[18px]">error</span>
+<span class="font-code-md text-code-md line-through text-outline">Line 1: CNC-02 (Degraded)</span>
+</div>
+<span class="font-label-caps text-label-caps text-error">REROUTED</span>
+</div>
+<!-- Arrow Indicator -->
+<div class="flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[20px]">south</span>
+</div>
+<!-- Node 2: Healthy CNC Target -->
+<div class="flex items-center justify-between p-2 rounded-xl bg-surface-container-lowest shadow-sm border border-secondary-container">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+<span class="font-code-md text-code-md text-on-surface font-semibold">Line 2: CNC-03 (Calibrated)</span>
+</div>
+<span class="font-label-caps text-label-caps text-secondary font-semibold">BUFFER OPTIMAL</span>
+</div>
+</div>
+<!-- Mathematical Recovery Metrics -->
+<div class="grid grid-cols-2 gap-2 pt-1">
+<div class="p-2 rounded-xl bg-surface-container-lowest">
+<span class="font-label-caps text-label-caps text-outline uppercase block">Late Penalty</span>
+<span class="font-code-md text-code-md text-secondary font-semibold">₹0.00 Incurred</span>
+</div>
+<div class="p-2 rounded-xl bg-surface-container-lowest">
+<span class="font-label-caps text-label-caps text-outline uppercase block">Cluster OEE Saved</span>
+<span class="font-code-md text-code-md text-on-surface font-semibold">+9.4% Preserved</span>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-5 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-code-md text-code-md text-on-surface-variant">42 constraints solved including fixture &amp; operator skills</span>
+</div>
+</div>
+<!-- CARD 3: One-Click IATF 8D Dossier -->
+<div class="flex flex-col justify-between p-7 rounded-3xl bg-surface-container-lowest shadow-[0_12px_32px_-4px_rgba(11,18,32,0.03)] border border-white transition-all duration-300 hover:shadow-[0_16px_40px_-6px_rgba(11,18,32,0.06)] hover:-translate-y-1">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<span class="font-code-md text-code-md px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-medium">STEP 03</span>
+<span class="material-symbols-outlined text-secondary text-[24px]">verified</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-md text-headline-md text-on-surface font-semibold">One-Click IATF 8D Dossier</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Autonomous D1–D8 root-cause &amp; containment documentation.</p>
+</div>
+<!-- Stylized Document Mockup -->
+<div class="p-4 rounded-2xl bg-surface-container-low flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<span class="font-code-md text-code-md text-on-surface font-medium">Dossier #8D-2036-0914</span>
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-semibold">AUTOMATED</span>
+</div>
+<!-- Document Lines Simulation -->
+<div class="p-3 rounded-xl bg-surface-container-lowest flex flex-col gap-2 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-code-md text-code-md font-semibold text-on-surface">D1: Cross-Functional Team</span>
+<span class="material-symbols-outlined text-secondary text-[16px]">check</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-code-md text-code-md font-semibold text-on-surface">D2: Anomaly Profile &amp; Spindle Log</span>
+<span class="material-symbols-outlined text-secondary text-[16px]">check</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-code-md text-code-md font-semibold text-on-surface">D3: Containment: Auto-Reroute CNC-03</span>
+<span class="material-symbols-outlined text-secondary text-[16px]">check</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-code-md text-code-md font-semibold text-on-surface">D4: Auto-Ishikawa Fishbone Tree</span>
+<span class="material-symbols-outlined text-secondary text-[16px]">check</span>
+</div>
+</div>
+<!-- Lead Digital Signature Pill -->
+<div class="flex items-center justify-between p-2 rounded-xl bg-surface-container-high">
+<span class="font-code-md text-code-md text-on-surface">SHA-256 Shift Lead Sign</span>
+<span class="font-code-md text-code-md text-secondary font-semibold">VERIFIED</span>
+</div>
+</div>
+</div>
+<div class="pt-5 flex items-center justify-between">
+<span class="font-code-md text-code-md text-on-surface-variant">Submitted to Tata Motors portal</span>
+<a class="font-code-md text-code-md text-secondary hover:underline font-semibold flex items-center gap-1" href="#">
+<span>View PDF</span>
+<span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- INTERACTIVE ROI & IMPACT STRIP (Tactile Ceramic Bar) -->
+<section class="w-full max-w-7xl mx-auto px-gutter-sm md:px-gutter lg:px-gutter-lg py-16">
+<div class="p-8 md:p-12 rounded-3xl bg-surface-container-lowest shadow-[0_16px_40px_-8px_rgba(11,18,32,0.05)] border border-white flex flex-col gap-10">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<span class="font-label-caps text-label-caps text-secondary uppercase font-semibold tracking-wider">Quantified Economic Ledger</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">The 2026 Wedge vs. The 2036 Standard</h3>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Aggregated across 140+ active CNC spindles</span>
+</div>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Metric 1 -->
+<div class="flex flex-col p-5 rounded-2xl bg-surface-container-low">
+<span class="font-display text-display text-on-surface font-semibold">94.8%</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-medium mt-1">Average Plant OEE</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">Up from an unmonitored baseline of 76.2% across Tier-2 lines.</p>
+</div>
+<!-- Metric 2 -->
+<div class="flex flex-col p-5 rounded-2xl bg-surface-container-low">
+<span class="font-display text-display text-secondary font-semibold">0 min</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-medium mt-1">OEM SLA Breaches</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">Zero line-stop debit notes incurred by OEM partners in 12 months.</p>
+</div>
+<!-- Metric 3 -->
+<div class="flex flex-col p-5 rounded-2xl bg-surface-container-low">
+<span class="font-display text-display text-on-surface font-semibold">3 Secs</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-medium mt-1">8D Report Turnaround</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">Down from 7 business days of manual spreadsheet data reconciliation.</p>
+</div>
+<!-- Metric 4 -->
+<div class="flex flex-col p-5 rounded-2xl bg-surface-container-low">
+<span class="font-display text-display text-secondary font-semibold">₹28.4L</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-medium mt-1">Annual Net Profit Recovered</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">Direct savings via scrapped billet prevention &amp; optimized tool life.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- CASE STUDY HIGHLIGHT: Pithampur Tier-2 Auto Components -->
+<section class="w-full max-w-7xl mx-auto px-gutter-sm md:px-gutter lg:px-gutter-lg pb-16">
+<div class="relative overflow-hidden p-8 md:p-12 rounded-3xl bg-surface-container-high border border-white/80 shadow-[0_16px_36px_-6px_rgba(11,18,32,0.06)]">
+<!-- Decorative radial shine -->
+<div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-secondary-container/30 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-8 flex flex-col gap-4">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-lowest w-fit">
+<span class="material-symbols-outlined text-secondary text-[16px]">location_on</span>
+<span class="font-label-caps text-label-caps text-on-surface uppercase font-semibold">Pithampur Industrial Corridor, Madhya Pradesh</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg lg:text-[28px] lg:leading-[34px] text-on-surface font-semibold tracking-tight">
+            How Shriram Automotive Precision eliminated ₹32 Lakhs in monthly rejection debit notes across 34 Fanuc &amp; Haas 5-axis machines.
+          </h3>
+<blockquote class="font-body-lg text-body-lg text-on-surface-variant italic pl-4 border-l-2 border-secondary">
+            “Before LinePulse, a snapped boring tool meant 12 rejected gear cases, a two-hour unplanned line stoppage, and panic calls from Maruti’s procurement desk. Today, the OR-Tools solver redirects the batch before the operator even hears the chatter.”
+          </blockquote>
+<div class="flex items-center gap-3 pt-2">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary font-headline-sm text-headline-sm">
+              RK
+            </div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface font-semibold">Rajesh Khatri</span>
+<span class="font-code-md text-code-md text-on-surface-variant">VP of Manufacturing Operations, Shriram Automotive</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-4 flex flex-col gap-4 p-6 rounded-2xl bg-surface-container-lowest shadow-sm border border-white">
+<span class="font-label-caps text-label-caps uppercase text-outline">Verified Outcome Metrics</span>
+<div class="flex items-center justify-between pb-3">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Final Rejection Rate</span>
+<div class="flex items-center gap-1.5 font-code-lg text-code-lg">
+<span class="line-through text-outline">4.8%</span>
+<span class="text-secondary font-bold">→ 0.12%</span>
+</div>
+</div>
+<div class="flex items-center justify-between pb-3">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Monthly Debit Notes</span>
+<span class="font-code-lg text-code-lg text-secondary font-bold">₹0.00</span>
+</div>
+<div class="flex items-center justify-between pb-3">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Setup Time Per Job</span>
+<span class="font-code-lg text-code-lg text-on-surface font-semibold">-42%</span>
+</div>
+<a class="inline-flex items-center justify-center gap-2 w-full py-3 rounded-full bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-body-sm text-body-sm font-medium" data-path="pithampur-case-study" href="#">
+<span>Read 7-Page Technical Case Study</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- ENTERPRISE DEPLOYMENT & PRICING -->
+<section class="w-full bg-surface-container-low/70 py-20 px-gutter-sm md:px-gutter lg:px-gutter-lg">
+<div class="max-w-7xl mx-auto flex flex-col gap-12">
+<!-- Section Header -->
+<div class="flex flex-col items-center text-center gap-3 max-w-2xl mx-auto">
+<span class="font-label-caps text-label-caps text-secondary uppercase font-semibold tracking-wider">Transparent Industrial Economics</span>
+<h2 class="font-headline-lg text-headline-lg lg:text-[38px] lg:leading-[46px] text-on-surface font-semibold tracking-tight">
+          No Hardware Taxes. No Per-Sensor Markups.
+        </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+          Connect directly via software to your existing CNC controllers over industrial Ethernet. If we don’t identify and prevent a tool breakdown within 14 days, you pay nothing.
+        </p>
+</div>
+<!-- Pricing Comparison Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto w-full">
+<!-- TIER 1: MSME Line Edition -->
+<div class="flex flex-col justify-between p-8 rounded-3xl bg-surface-container-lowest shadow-[0_12px_32px_-4px_rgba(11,18,32,0.03)] border border-white">
+<div class="flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps px-3 py-1 rounded-full bg-surface-container text-on-surface font-semibold uppercase">MSME Line Edition</span>
+<span class="font-code-md text-code-md text-on-surface-variant">5–15 CNC Spindles</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-display text-display text-on-surface font-semibold">₹1,50,000</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ plant / year</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Engineered for single-bay precision job shops and tier-2 auto ancillary machining centers.
+            </p>
+<div class="flex flex-col gap-3 pt-2">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Zero hardware required: Non-invasive MTConnect / OPC-UA</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Predictive tool wear drift alerts (30+ mins notice)</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Instant WhatsApp shift alerts for shopfloor supervisors</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Autonomous IATF 16949 8D dossier auto-generator</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">48-hour remote onboarding &amp; calibration</span>
+</div>
+</div>
+</div>
+<div class="pt-8">
+<a class="inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-surface-container text-on-surface hover:bg-primary hover:text-on-primary transition-all duration-300 font-headline-sm text-headline-sm font-semibold" data-path="book-plant-pilot" href="#">
+<span>Start 14-Day Free Trial</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- TIER 2: Enterprise Cluster OS -->
+<div class="flex flex-col justify-between p-8 rounded-3xl bg-surface-container-lowest shadow-[0_16px_40px_-6px_rgba(11,18,32,0.06)] border-2 border-secondary relative">
+<!-- Recommended Badge -->
+<div class="absolute -top-3.5 left-8 px-3.5 py-1 rounded-full bg-secondary text-on-secondary font-label-caps text-label-caps uppercase font-semibold shadow-sm">
+            Tier-1 OEM Standard
+          </div>
+<div class="flex flex-col gap-6">
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-caps text-label-caps px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-semibold uppercase">Enterprise Cluster OS</span>
+<span class="font-code-md text-code-md text-secondary font-semibold">Unlimited Spindles</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-display text-display text-on-surface font-semibold">₹4,80,000</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ cluster / year</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              For high-volume multi-plant auto suppliers delivering directly to Tata, Mahindra, Maruti, and Bajaj.
+            </p>
+<div class="flex flex-col gap-3 pt-2">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">All MSME Line Edition capabilities included</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">120ms Google OR-Tools CP-SAT autonomous line re-dispatch</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Direct ERP bidirectional sync (SAP S/4HANA, Tally Prime)</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Dedicated on-site Industrial AI Field Engineer</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">99.99% Edge Gateway Uptime SLA guarantee</span>
+</div>
+</div>
+</div>
+<div class="pt-8">
+<a class="inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-primary text-on-primary hover:bg-surface-variant hover:text-on-surface transition-all duration-300 font-headline-sm text-headline-sm font-semibold shadow-md active:scale-[0.98]" data-path="book-plant-pilot" href="#">
+<span>Schedule Enterprise Deployment</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Pilot Guarantee Pill -->
+<div class="flex items-center justify-center">
+<div class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-surface-container-high shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">verified</span>
+<span class="font-code-md text-code-md text-on-surface font-medium">14-Day Free Floor Trial: If our causal twin fails to catch an unplanned spindle event, you owe nothing.</span>
+</div>
+</div>
+</div>
+</section>
+<!-- FINAL HIGH-CONVERSION CTA BANNER -->
+<section class="w-full max-w-7xl mx-auto px-gutter-sm md:px-gutter lg:px-gutter-lg py-16">
+<div class="relative overflow-hidden p-10 md:p-16 rounded-3xl bg-surface-container-lowest shadow-[0_24px_60px_-12px_rgba(11,18,32,0.08)] border border-white flex flex-col items-center text-center gap-6">
+<!-- Glow Halos -->
+<div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-secondary-container/20 blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-surface-variant/40 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col items-center gap-3 max-w-2xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container font-label-caps text-label-caps text-secondary uppercase font-semibold">
+          Deployment in 48 Hours
+        </div>
+<h2 class="font-display text-display lg:text-[48px] lg:leading-[56px] text-on-surface font-semibold tracking-tight">
+          Stop Paying OEM Line-Stop Penalties.
+        </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+          Equip your plant floor with autonomous predictive dispatch. Join over 48 industrial clusters running zero-defect precision machining today.
+        </p>
+</div>
+<div class="relative z-10 flex flex-col sm:flex-row items-center gap-4 pt-2 w-full justify-center">
+<a class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-primary text-on-primary hover:bg-surface-variant hover:text-on-surface transition-all duration-300 font-headline-sm text-headline-sm font-semibold shadow-md active:scale-[0.98]" data-path="book-plant-pilot" href="#">
+<span>Schedule Plant Floor Audit</span>
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+</a>
+<a class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors font-headline-sm text-headline-sm font-medium" data-path="8d-compliance" href="#">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">download</span>
+<span>Download Sample IATF 8D Report</span>
+</a>
+</div>
+<div class="relative z-10 flex items-center gap-6 pt-4 text-outline font-code-md text-code-md">
+<span>MTConnect Compliant</span>
+<span>•</span>
+<span>OPC-UA Ready</span>
+<span>•</span>
+<span>Fanuc / Siemens / Haas Native</span>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-surface-container-low pt-space-xl pb-16 mt-space-xl shadow-[0_1px_8px_rgba(0,0,0,0.02)]"><div class="max-w-7xl mx-auto px-gutter-sm md:px-gutter lg:px-gutter-lg"><div class="grid grid-cols-2 md:grid-cols-4 gap-gutter lg:gap-gutter-lg pb-14"><div class="flex flex-col gap-3"><span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider">Platform &amp; Algorithms</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="platform" href="#">High-Frequency Spindle Telemetry</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="causal-twin" href="#">Causal Kinematic Twins</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="platform" href="#">OR-Tools Schedule Optimizer</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="platform" href="#">Edge Micro-Inference Mesh</a></div><div class="flex flex-col gap-3"><span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider">OEM Standards &amp; Compliance</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="8d-compliance" href="#">IATF 16949 8D Remediation</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="8d-compliance" href="#">Automated Ishikawa Generation</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="8d-compliance" href="#">PPAP Level 3 Traceability</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="8d-compliance" href="#">ISO 26262 ASIL-D Audit Trails</a></div><div class="flex flex-col gap-3"><span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider">Industrial Case Studies</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="pithampur-case-study" href="#">Pithampur Tier-1 Axle Plant</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="pithampur-case-study" href="#">Chennai Engine Block Line</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="pithampur-case-study" href="#">Pune 5-Axis Defense Precision</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="roi-calculator" href="#">OEE Recovery Validation</a></div><div class="flex flex-col gap-3"><span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider">Company</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="platform" href="#">Mission &amp; Engineering Labs</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="live-control-tower" href="#">Live Mission Control</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="book-plant-pilot" href="#">Deployment Engineers</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="security-whitepaper" href="#">Zero-Trust Edge Security</a></div></div><div class="pt-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6"><div class="flex flex-col gap-1"><p class="font-body-sm text-body-sm text-on-surface-variant">© 2036 LinePulse Technologies Inc. Zero-hardware industrial intelligence for Bharat &amp; Global precision machining.</p><p class="font-code-md text-code-md text-outline">Proprietary Edge-to-CP-SAT telemetry mesh. Patented causal graph inference engine.</p></div><div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface-container-high shadow-sm"><span class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_12px_rgba(0,108,73,0.6)] animate-pulse"></span><span class="font-code-md text-code-md text-on-surface font-medium">All 482 Plant Gateways Operational (120ms CP-SAT Active)</span></div></div></div></footer></body></html>
+
+<!-- LinePulse AI — Autonomous Industrial OS for CNC Machining (Desktop) -->
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>LinePulse AI — Autonomous CNC Predictive Maintenance &amp; Schedule Recovery</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-tertiary-fixed-variant": "#004e5c", "surface-bright": "#f8f9ff", "inverse-surface": "#273140", "surface-container-high": "#dfe9fc", "primary-container": "#151b2a", "surface-variant": "#d9e3f6", "on-primary-container": "#7d8496", "inverse-on-surface": "#ebf1ff", "secondary": "#006c49", "inverse-primary": "#c0c6da", "on-surface": "#121c2a", "surface-container-lowest": "#ffffff", "on-secondary-container": "#00714d", "on-background": "#121c2a", "primary-fixed-dim": "#c0c6da", "on-tertiary": "#ffffff", "error": "#ba1a1a", "outline-variant": "#c6c6cc", "primary-fixed": "#dce2f6", "secondary-container": "#6cf8bb", "surface-container": "#e6eeff", "on-secondary-fixed-variant": "#005236", "tertiary-container": "#001f26", "on-error": "#ffffff", "on-tertiary-fixed": "#001f26", "background": "#f8f9ff", "tertiary-fixed": "#acedff", "on-secondary": "#ffffff", "surface-container-low": "#eff3ff", "surface": "#f8f9ff", "on-secondary-fixed": "#002113", "surface-container-highest": "#d9e3f6", "secondary-fixed": "#6ffbbe", "surface-tint": "#585e6f", "on-error-container": "#93000a", "error-container": "#ffdad6", "surface-dim": "#d0daee", "tertiary-fixed-dim": "#4cd7f6", "on-primary-fixed-variant": "#404757", "secondary-fixed-dim": "#4edea3", "on-primary": "#ffffff", "on-surface-variant": "#45474c", "primary": "#000000", "on-tertiary-container": "#0090a9", "on-primary-fixed": "#151b2a", "outline": "#76777d", "tertiary": "#000000" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "space-sm": "0.5rem", "space-lg": "1.5rem", "margin": "2rem", "space-xs": "0.25rem", "margin-desktop": "3rem", "space-xl": "2.5rem", "margin-mobile": "1rem", "gutter": "1.5rem", "gutter-sm": "1rem", "gutter-lg": "2rem", "space-md": "1rem" }, "fontFamily": { "display-mobile": [ "Space Grotesk" ], "headline-lg": [ "Space Grotesk" ], "code-md": [ "JetBrains Mono" ], "headline-sm": [ "Space Grotesk" ], "label-caps": [ "JetBrains Mono" ], "display": [ "Space Grotesk" ], "body-sm": [ "Hanken Grotesk" ], "headline-md": [ "Space Grotesk" ], "code-lg": [ "JetBrains Mono" ], "headline-lg-mobile": [ "Space Grotesk" ], "body-lg": [ "Hanken Grotesk" ], "body-md": [ "Hanken Grotesk" ] }, "fontSize": { "display-mobile": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "code-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "-0.01em", "fontWeight": "500" } ], "headline-sm": [ "18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "500" } ], "label-caps": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "600" } ], "display": [ "44px", { "lineHeight": "52px", "letterSpacing": "-0.03em", "fontWeight": "600" } ], "body-sm": [ "13px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400" } ], "headline-md": [ "22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "500" } ], "code-lg": [ "14px", { "lineHeight": "20px", "letterSpacing": "-0.02em", "fontWeight": "500" } ], "headline-lg-mobile": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "body-lg": [ "16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "400" } ], "body-md": [ "14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" } ] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-fixed"><header class="fixed top-0 left-0 w-full z-50 px-gutter-sm md:px-gutter lg:px-gutter-lg pointer-events-none"><div class="h-24 max-w-7xl mx-auto flex items-center justify-between pointer-events-auto"><div class="w-full bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_12px_32px_-4px_rgba(11,18,32,0.06),0_4px_12px_-2px_rgba(11,18,32,0.02)] rounded-full px-6 py-3.5 flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-inner"><svg class="w-4 h-4 text-on-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M2 12h4l3-7 4 14 3-7h6"></path></svg></div><a class="flex items-center gap-2 group" data-path="platform" href="#"><span class="font-headline-sm text-headline-sm text-primary font-semibold tracking-tight">LinePulse</span><span class="font-label-caps text-label-caps px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant uppercase">v3.6 OS</span></a></div><nav class="hidden xl:flex items-center gap-1" data-active-classes="bg-surface-container-high text-on-surface font-medium rounded-full"><a class="px-4 py-2 rounded-full font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="platform" href="#">Platform</a><a class="px-4 py-2 rounded-full font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="causal-twin" href="#">Causal Twin</a><a class="px-4 py-2 rounded-full font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="8d-compliance" href="#">8D Compliance</a><a class="px-4 py-2 rounded-full font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="roi-calculator" href="#">ROI Calculator</a><a class="px-4 py-2 rounded-full font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="pithampur-case-study" href="#">Pithampur Case Study</a></nav><div class="flex items-center gap-3"><a class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-body-sm text-body-sm font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="live-control-tower" href="#"><span>Launch Live Control Tower</span><span class="material-symbols-outlined text-[16px]">north_east</span></a><a class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-primary hover:bg-surface-variant text-on-primary hover:text-on-surface transition-all active:scale-[0.98] shadow-sm" data-path="book-plant-pilot" href="#"><span class="font-body-sm text-body-sm font-medium">Book Plant Pilot</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="w-full pt-24 bg-surface min-h-[calc(100vh-28rem)]"><div class="flex flex-col w-full text-on-surface">
+<!-- Interactive Scroll Progress Indicator -->
+<div class="fixed top-0 left-0 h-[3px] bg-secondary-container z-50 transition-all duration-75 w-0 shadow-[0_0_12px_rgba(108,248,187,0.8)]" id="scroll-progress"></div>
+<!-- FLOATING NAVIGATION PILL -->
+<div class="w-full px-gutter-sm md:px-gutter lg:px-gutter-lg pt-6 pb-2">
+<nav class="max-w-6xl mx-auto bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_12px_32px_-4px_rgba(11,18,32,0.06),0_4px_12px_-2px_rgba(11,18,32,0.02)] rounded-full px-6 md:px-8 py-3.5 flex items-center justify-between transition-all hover:shadow-[0_16px_40px_-6px_rgba(11,18,32,0.08)]">
+<!-- Brand & Status -->
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center shadow-inner text-on-primary">
+<span class="material-symbols-outlined text-[20px]">precision_manufacturing</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="font-headline-sm text-headline-sm text-primary font-bold tracking-tight">LinePulse</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-caps text-label-caps">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+            LIVE OS
+          </span>
+</div>
+</div>
+<!-- Center Links -->
+<div class="hidden lg:flex items-center gap-1">
+<a class="px-5 py-2 rounded-full font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="#platform">Platform</a>
+<a class="px-5 py-2 rounded-full font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="#causal-twin">Causal Twin</a>
+<a class="px-5 py-2 rounded-full font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="#iatf-8d">8D Audits</a>
+<a class="px-5 py-2 rounded-full font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="#pricing">Pricing</a>
+</div>
+<!-- Action Cluster -->
+<div class="flex items-center gap-3">
+<a class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-body-sm text-body-sm font-medium text-on-surface bg-surface-container-low hover:bg-surface-container-high transition-all" href="#control-tower">
+<span class="material-symbols-outlined text-[16px] text-secondary">sensors</span>
+<span>Live Control Tower</span>
+</a>
+<a class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary text-on-primary font-body-sm text-body-sm font-semibold hover:bg-inverse-surface shadow-md hover:shadow-lg transition-all active:scale-[0.98]" href="#pilot">
+<span>Book Pilot</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</nav>
+</div>
+<!-- HERO SECTION -->
+<section class="relative min-h-[92vh] flex items-center overflow-hidden py-16 md:py-24">
+<!-- 3D Machinery Background & Visual Ambient Layer -->
+<div class="absolute inset-0 z-0 flex justify-end items-center pointer-events-none">
+<div class="relative w-full lg:w-3/5 h-full flex items-center justify-center lg:justify-end pr-0 lg:pr-12 opacity-95">
+<img class="w-full max-h-[820px] object-contain object-right drop-shadow-[0_24px_48px_rgba(11,18,32,0.08)]" data-alt="High-precision industrial 5-axis CNC machining center spindle head floating above an ultra-clean white ceramic base in a bright studio environment, wrapped in glowing cyan and emerald orbital telemetry path rings, crisp specular highlights, architectural soft shadows, photorealistic 8k render." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXHEyAm8CQ1teWtk_IUm6VuB0-L9MzKJhoGb3gYffdivhVfGrK8fjxDwq470ckPUBzgg5BmXTVFn56SU4AeV2nDM15FEwqWBnSNRYSYfLfPwMRlo1j2jNzkjczitManQitaDWZ07Ham4wZ6hXTpHCaePXEjEyQeUwtTqyUQT8LF_LfmormXEG63cVW2kgxzRIULtpCyKl7vV7pDnx2CFv1IpGxy5iSGVD3mf_bIxpK"/>
+<div class="absolute top-1/4 right-1/4 w-96 h-96 bg-tertiary-fixed-dim/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute bottom-1/3 right-1/3 w-80 h-80 bg-secondary-fixed/25 rounded-full blur-3xl pointer-events-none"></div>
+</div>
+</div>
+<!-- Directional Ceramic Scrim for Pure Typography Legibility -->
+<div class="absolute inset-0 z-10 bg-gradient-to-r from-surface via-surface/95 to-transparent w-full lg:w-3/5 pointer-events-none"></div>
+<!-- Foreground Content -->
+<div class="relative z-20 max-w-7xl mx-auto px-gutter-sm md:px-gutter lg:px-gutter-lg w-full">
+<div class="max-w-3xl flex flex-col">
+<!-- Eyebrow Pill -->
+<div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-secondary-container/40 text-on-secondary-fixed-variant font-label-caps text-label-caps uppercase tracking-wider mb-6 w-max shadow-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary animate-ping"></span>
+<span>Zero-Hardware Industrial OS • Built for Bharat MSMEs</span>
+</div>
+<!-- Main Display Headline -->
+<h1 class="font-display text-display lg:text-[76px] lg:leading-[1.06] text-primary font-bold tracking-tight mb-6">
+          Zero Unplanned Downtime. <br/>
+<span class="text-on-surface-variant font-medium">Zero Missed OEM SLAs.</span>
+</h1>
+<!-- Executive Subheadline -->
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed mb-10">
+          LinePulse connects non-invasively to your existing Fanuc, Haas &amp; Siemens CNC controllers over Industrial Ethernet. Predict tool wear drift 38 minutes before spindle lockup, auto-reroute batches in 120ms with Google OR-Tools CP-SAT, and generate signed IATF 16949 8D audit dossiers in seconds.
+        </p>
+<!-- Primary Action Cluster -->
+<div class="flex flex-wrap items-center gap-4 mb-12">
+<a class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-primary text-on-primary font-headline-sm text-headline-sm font-semibold shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all" href="#pilot">
+<span>Book 14-Day Zero-Risk Pilot</span>
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+</a>
+<a class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-surface-container-lowest text-on-surface font-headline-sm text-headline-sm font-medium shadow-sm hover:bg-surface-container transition-all" href="#control-tower">
+<span>Explore Plant Control Tower</span>
+<span class="material-symbols-outlined text-[18px]">north_east</span>
+</a>
+</div>
+<!-- 3-Stat Precision Metric Shelf -->
+<div class="bg-surface-container-lowest/90 backdrop-blur-md rounded-2xl p-6 shadow-[0_12px_32px_-4px_rgba(11,18,32,0.04)] grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl">
+<div class="flex flex-col gap-1">
+<span class="font-code-lg text-code-lg font-bold text-primary">120ms CP-SAT</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Autonomous Dispatch</span>
+</div>
+<div class="flex flex-col gap-1 sm:pl-4 sm:border-l sm:border-surface-variant/40">
+<span class="font-code-lg text-code-lg font-bold text-secondary">₹18L–₹35L/yr</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Saved Per Machining Bay</span>
+</div>
+<div class="flex flex-col gap-1 sm:pl-4 sm:border-l sm:border-surface-variant/40">
+<span class="font-code-lg text-code-lg font-bold text-on-tertiary-container">100% Ready</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Tier-1 OEM IATF Audits</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Live Telemetry Badge over Machining Spindle -->
+<div class="hidden xl:flex absolute top-1/3 right-16 z-30 flex-col gap-3 max-w-sm pointer-events-auto">
+<div class="bg-surface-container-lowest/95 backdrop-blur-xl rounded-2xl p-5 shadow-2xl hover:scale-105 transition-all">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-caps text-label-caps font-semibold text-primary uppercase">Bay 04 • Haas VF-4SS</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed text-label-caps font-code-md">HEALTHY</span>
+</div>
+<div class="space-y-1.5 font-code-md text-code-md text-on-surface-variant">
+<div class="flex justify-between">
+<span>Spindle Velocity:</span>
+<span class="text-primary font-bold">14,200 RPM</span>
+</div>
+<div class="flex justify-between">
+<span>Harmonic Drift:</span>
+<span class="text-secondary font-bold">0.024 mm/s² (Z)</span>
+</div>
+<div class="flex justify-between">
+<span>Bearing Thermal Δ:</span>
+<span class="text-primary font-bold">+1.8°C (Nominal)</span>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-container flex items-center justify-between text-body-sm text-on-surface-variant">
+<span class="font-body-sm text-body-sm">Next Auto-Reroute Window:</span>
+<span class="font-code-md text-code-md font-semibold text-primary">118ms standby</span>
+</div>
+</div>
+</div>
+<!-- Scroll Indicator -->
+<div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 opacity-70 hover:opacity-100 transition-opacity">
+<span class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant">Scroll to Explore</span>
+<span class="material-symbols-outlined text-[20px] text-primary animate-bounce">south</span>
+</div>
+</section>
+<!-- THE THREE ENGINES (WORKFLOW SECTION) -->
+<section class="w-full py-28 md:py-36 bg-surface-container-low" id="platform">
+<div class="max-w-7xl mx-auto px-gutter-sm md:px-gutter lg:px-gutter-lg">
+<!-- Section Header -->
+<div class="flex flex-col items-start max-w-3xl mb-16">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-secondary font-semibold mb-3">
+          Autonomous Industrial Workflow
+        </span>
+<h2 class="font-display text-display text-primary font-bold tracking-tight mb-4">
+          The Three Engines Behind Zero-Defect Machining
+        </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+          From deterministic kinematic sensing on older Fanuc 0i-MF controllers to combinatorial schedule recovery and signed quality dossiers, LinePulse eliminates human lag at every layer.
+        </p>
+</div>
+<!-- Interactive Step Flow Bar -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+<div class="bg-surface-container-lowest rounded-2xl p-4 flex items-center gap-3 shadow-sm">
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary font-code-md text-code-md font-bold flex items-center justify-center">01</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-semibold text-primary">Causal Predictive Watcher</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Kinematic edge inference</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl p-4 flex items-center gap-3 shadow-sm">
+<span class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-fixed font-code-md text-code-md font-bold flex items-center justify-center">02</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-semibold text-primary">OR-Tools Dispatcher</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">120ms CP-SAT rebalancing</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl p-4 flex items-center gap-3 shadow-sm">
+<span class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface font-code-md text-code-md font-bold flex items-center justify-center">03</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-semibold text-primary">One-Click IATF 8D Dossier</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Signed OEM compliance</span>
+</div>
+</div>
+</div>
+<!-- Bento Cards Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Engine Card 1: Predictive Sensing -->
+<div class="bg-surface-container-lowest rounded-3xl p-8 lg:p-10 shadow-[0_12px_32px_-4px_rgba(11,18,32,0.04)] hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container font-label-caps text-label-caps text-on-surface-variant uppercase mb-6">
+<span class="material-symbols-outlined text-[14px]">graphic_eq</span>
+<span>Step 01 • Kinematic Sensing</span>
+</div>
+<!-- Stylized Telemetry Sensor Visualization -->
+<div class="bg-surface-container-low rounded-2xl p-5 mb-6">
+<div class="flex justify-between items-center mb-3">
+<span class="font-code-md text-code-md text-on-surface-variant">Z-Axis Spindle Torque Drift</span>
+<span class="font-code-md text-code-md font-bold text-error">+38.4% Anomaly</span>
+</div>
+<svg class="w-full h-24 text-secondary" fill="none" viewbox="0 0 300 80">
+<path d="M0,45 Q30,42 60,46 T120,44 T180,48 T220,30 T250,15 T300,8" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+<line stroke="#ba1a1a" stroke-dasharray="4 4" stroke-width="1.5" x1="0" x2="300" y1="35" y2="35"></line>
+<circle cx="250" cy="15" fill="#ba1a1a" r="4"></circle>
+</svg>
+<div class="flex justify-between text-body-sm text-on-surface-variant mt-2">
+<span>Baseline: 1.2 Nm</span>
+<span class="text-error font-medium">Critical Threshold (1.8 Nm)</span>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md font-bold text-primary mb-3">
+              Causal Predictive Watcher
+            </h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+              Detects micro-chatter, bearing race pitting, and thermal axis expansion 38 minutes prior to catastrophic spindle seize. Eliminates false-positive sensor alerts using non-linear physics causal models.
+            </p>
+</div>
+<div class="mt-8 pt-6 border-t border-surface-container flex items-center justify-between font-code-md text-code-md">
+<span class="text-on-surface-variant">Latency: 14ms Edge Ingest</span>
+<span class="text-secondary font-bold">99.4% Lead-Time Precision</span>
+</div>
+</div>
+<!-- Engine Card 2: OR-Tools Dynamic Rerouting -->
+<div class="bg-surface-container-lowest rounded-3xl p-8 lg:p-10 shadow-[0_12px_32px_-4px_rgba(11,18,32,0.04)] hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container font-label-caps text-label-caps text-on-surface-variant uppercase mb-6">
+<span class="material-symbols-outlined text-[14px]">alt_route</span>
+<span>Step 02 • Combinatorial Optimization</span>
+</div>
+<!-- Reroute Visual Architecture -->
+<div class="bg-surface-container-low rounded-2xl p-5 mb-6 flex flex-col gap-3">
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest shadow-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+<span class="font-code-md text-code-md font-semibold text-primary">CNC-02 (Flagged)</span>
+</div>
+<span class="font-code-md text-code-md text-error">Interrupted</span>
+</div>
+<div class="flex justify-center my-0.5">
+<span class="material-symbols-outlined text-secondary text-[22px]">swap_vert</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest shadow-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-code-md text-code-md font-semibold text-primary">CNC-05 (Standby Buffer)</span>
+</div>
+<span class="font-code-md text-code-md text-secondary font-bold">420 Billets Active</span>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md font-bold text-primary mb-3">
+              OR-Tools Schedule Recovery
+            </h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+              When an anomaly triggers, LinePulse recalculates your plant-wide dispatch in 120ms with Google CP-SAT solver. Automatically preserves fixture availability, cutting tool compatibilities, and OEM dispatch schedules.
+            </p>
+</div>
+<div class="mt-8 pt-6 border-t border-surface-container flex items-center justify-between font-code-md text-code-md">
+<span class="text-on-surface-variant">Late SLA Penalties:</span>
+<span class="text-secondary font-bold">₹0 Assured</span>
+</div>
+</div>
+<!-- Engine Card 3: One-Click IATF 8D Dossier -->
+<div class="bg-surface-container-lowest rounded-3xl p-8 lg:p-10 shadow-[0_12px_32px_-4px_rgba(11,18,32,0.04)] hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container font-label-caps text-label-caps text-on-surface-variant uppercase mb-6">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>Step 03 • Zero-Touch Compliance</span>
+</div>
+<!-- Stylized Compliance Document Artifact -->
+<div class="bg-surface-container-low rounded-2xl p-5 mb-6 space-y-2">
+<div class="flex items-center justify-between pb-2 border-b border-surface-container">
+<span class="font-code-md text-code-md font-bold text-primary">IATF 16949:2016 #8D-9214</span>
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded bg-secondary-container text-on-secondary-fixed">AUDIT PASS</span>
+</div>
+<div class="space-y-1.5 font-code-md text-code-md text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span>
+<span>D1-D3: Immediate Containment</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span>
+<span>D4: Automated 5-Why Ishikawa Tree</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span>
+<span>D5-D8: Cryptographic Shift Attestation</span>
+</div>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md font-bold text-primary mb-3">
+              One-Click OEM Dossiers
+            </h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+              No manual Excel firefighting when customer quality auditors arrive. Generate pre-filled, mathematically grounded 8D root-cause reports with micro-second sensor forensic traces in a single click.
+            </p>
+</div>
+<div class="mt-8 pt-6 border-t border-surface-container flex items-center justify-between font-code-md text-code-md">
+<span class="text-on-surface-variant">Audit Preparation Time:</span>
+<span class="text-primary font-bold">4.2 Seconds</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SCROLL-LINKED ROI & ECONOMIC IMPACT (DAY-1 WEDGE VS MULTI-PLANT SCALE) -->
+<section class="w-full py-28 md:py-36 bg-surface" id="causal-twin">
+<div class="max-w-7xl mx-auto px-gutter-sm md:px-gutter lg:px-gutter-lg">
+<div class="flex flex-col items-center text-center max-w-3xl mx-auto mb-20">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-secondary font-semibold mb-3">
+          Quantifiable Floor Economics
+        </span>
+<h2 class="font-display text-display text-primary font-bold tracking-tight mb-4">
+          Day-1 Pilot Wedge vs. Multi-Plant Autonomy
+        </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+          Designed to deploy non-invasively within 48 hours without halting production lines. Prove financial upside on 4 critical machines before expanding cluster-wide.
+        </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+<!-- Card 1: 2026 Day-1 Plant Wedge -->
+<div class="bg-surface-container-lowest rounded-3xl p-10 shadow-[0_12px_32px_-4px_rgba(11,18,32,0.05)] flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase font-semibold">Stage 01 Deployment</span>
+<h3 class="font-headline-lg text-headline-lg font-bold text-primary mt-1">Single 4-Machine Cell Wedge</h3>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container font-code-md text-code-md font-semibold text-primary">Day 1 to Day 60</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 leading-relaxed">
+              Connect edge gateways to 4 bottleneck CNCs (e.g. differential casing or cylinder head milling cells). Instantly expose tool chatter regimes, hidden micro-stoppages, and schedule bottlenecks.
+            </p>
+<!-- Metrics Column -->
+<div class="grid grid-cols-3 gap-4 p-6 rounded-2xl bg-surface-container-low mb-8">
+<div class="flex flex-col">
+<span class="font-code-lg text-code-lg font-bold text-primary">94.8%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Machine OEE (from 76%)</span>
+</div>
+<div class="flex flex-col">
+<span class="font-code-lg text-code-lg font-bold text-secondary">0 min</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">OEM SLA Breaches</span>
+</div>
+<div class="flex flex-col">
+<span class="font-code-lg text-code-lg font-bold text-primary">₹4.8L</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Tool Scrap Avoided</span>
+</div>
+</div>
+<!-- Customer Quote Block -->
+<div class="p-5 rounded-2xl bg-surface-container flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[24px] shrink-0">format_quote</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic">
+                "LinePulse caught a harmonic spindle bearing runaway on our Haas VF-4 in Pithampur 42 minutes before catastrophic lockout, preserving a ₹2.6L batch of tier-1 EV gearboxes."
+                <span class="block mt-2 font-code-md text-code-md font-bold not-italic text-primary">— VP Operations, Shriram Automotive Components</span>
+</p>
+</div>
+</div>
+</div>
+<!-- Card 2: 2036 Multi-Plant Cluster OS -->
+<div class="bg-primary rounded-3xl p-10 text-on-primary shadow-2xl flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="font-label-caps text-label-caps text-secondary-container uppercase font-semibold">Stage 02 Expansion</span>
+<h3 class="font-headline-lg text-headline-lg font-bold text-on-primary mt-1">Autonomous Cluster OS</h3>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-variant/20 font-code-md text-code-md font-semibold text-secondary-container">Full Shop Floor</span>
+</div>
+<p class="font-body-md text-body-md text-on-primary-container mb-8 leading-relaxed">
+              Full-floor integration across 40+ multi-axis machines, ERP inventory streams, and automated tool changers. Schedule shifts dynamically across Pune, Chennai, and Pithampur facilities.
+            </p>
+<!-- Metrics Column -->
+<div class="grid grid-cols-3 gap-4 p-6 rounded-2xl bg-primary-container mb-8">
+<div class="flex flex-col">
+<span class="font-code-lg text-code-lg font-bold text-secondary-container">₹28.4L</span>
+<span class="font-body-sm text-body-sm text-on-primary-container">Net Profit / Plant / Yr</span>
+</div>
+<div class="flex flex-col">
+<span class="font-code-lg text-code-lg font-bold text-on-primary">3 Sec</span>
+<span class="font-body-sm text-body-sm text-on-primary-container">Full 8D Dossier SLA</span>
+</div>
+<div class="flex flex-col">
+<span class="font-code-lg text-code-lg font-bold text-secondary-container">100%</span>
+<span class="font-body-sm text-body-sm text-on-primary-container">Tata / M&amp;M Audit Score</span>
+</div>
+</div>
+<!-- Micro Infrastructure Cluster Details -->
+<div class="p-5 rounded-2xl bg-primary-container flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-container text-[24px]">hub</span>
+<span class="font-body-sm text-body-sm text-on-primary">Multi-Factory CP-SAT Mesh</span>
+</div>
+<span class="font-code-md text-code-md text-secondary-container font-semibold">120ms Distributed Sync</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- INDUSTRIAL TRANSPARENT PRICING -->
+<section class="w-full py-28 md:py-36 bg-surface-container-low" id="pricing">
+<div class="max-w-7xl mx-auto px-gutter-sm md:px-gutter lg:px-gutter-lg">
+<div class="flex flex-col items-center text-center max-w-3xl mx-auto mb-20">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-secondary font-semibold mb-3">
+          Predictable Industrial Economics
+        </span>
+<h2 class="font-display text-display text-primary font-bold tracking-tight mb-4">
+          No Hardware Taxes. No Per-Sensor Markups.
+        </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+          Connect directly via industrial protocols over Ethernet. Transparent flat-fee software licensing designed for precision machining clusters.
+        </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+<!-- Plan 1: MSME Plant Edition -->
+<div class="bg-surface-container-lowest rounded-3xl p-10 shadow-[0_12px_32px_-4px_rgba(11,18,32,0.04)] flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-center mb-4">
+<span class="font-headline-md text-headline-md font-bold text-primary">MSME Plant Edition</span>
+<span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-caps text-label-caps">Tier-2 Plants</span>
+</div>
+<div class="mb-6">
+<span class="font-display text-display text-primary font-bold">₹1,50,000</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ plant / year</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+              Complete zero-hardware intelligence for standalone precision machining bays. Connects in under 48 hours without line modification.
+            </p>
+<div class="space-y-4 mb-10">
+<div class="flex items-center gap-3 text-body-md text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span>Up to 15 CNC Spindles (Fanuc, Haas, Siemens)</span>
+</div>
+<div class="flex items-center gap-3 text-body-md text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span>Zero-Hardware MTConnect / OPC-UA Auto-Ingest</span>
+</div>
+<div class="flex items-center gap-3 text-body-md text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span>Instant WhatsApp Shift &amp; Bearing Anomaly Alerts</span>
+</div>
+<div class="flex items-center gap-3 text-body-md text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span>14-Day Risk-Free Production Line Trial</span>
+</div>
+</div>
+</div>
+<a class="w-full py-4 text-center rounded-full bg-surface-container text-on-surface font-headline-sm text-headline-sm font-semibold hover:bg-surface-container-high transition-all" href="#pilot">
+            Deploy MSME Edition
+          </a>
+</div>
+<!-- Plan 2: Enterprise Cluster OS -->
+<div class="bg-surface-container-lowest rounded-3xl p-10 shadow-xl flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary-container/20 rounded-full blur-2xl pointer-events-none"></div>
+<div>
+<div class="flex justify-between items-center mb-4">
+<span class="font-headline-md text-headline-md font-bold text-primary">Enterprise Cluster OS</span>
+<span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-fixed font-label-caps text-label-caps font-semibold">OEM STANDARD</span>
+</div>
+<div class="mb-6">
+<span class="font-display text-display text-primary font-bold">₹4,80,000</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ cluster / year</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+              Full multi-factory optimization engine with real-time CP-SAT schedule re-dispatch and automated Tier-1 OEM audit automation.
+            </p>
+<div class="space-y-4 mb-10">
+<div class="flex items-center gap-3 text-body-md text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span>Unlimited Spindles across multiple plant locations</span>
+</div>
+<div class="flex items-center gap-3 text-body-md text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span>120ms Google OR-Tools CP-SAT Schedule Rebalancer</span>
+</div>
+<div class="flex items-center gap-3 text-body-md text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span>Direct SAP S/4HANA &amp; Infor ERP Bidirectional Sync</span>
+</div>
+<div class="flex items-center gap-3 text-body-md text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span>Dedicated on-site Industrial AI Field Engineer</span>
+</div>
+</div>
+</div>
+<a class="w-full py-4 text-center rounded-full bg-primary text-on-primary font-headline-sm text-headline-sm font-semibold hover:bg-inverse-surface shadow-md transition-all" href="#pilot">
+            Deploy Enterprise Cluster
+          </a>
+</div>
+</div>
+<!-- Floor Trial Guarantee Banner -->
+<div class="max-w-4xl mx-auto mt-12 bg-surface-container rounded-2xl p-6 flex items-center gap-4 shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[32px] shrink-0">verified_user</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">14-Day Free Floor Trial Guarantee</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+            If our kinematic causal twin fails to catch an unplanned spindle wear anomaly or schedule conflict during your pilot, you owe LinePulse Technologies ₹0.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- HIGH-IMPACT FINAL CALL TO ACTION BANNER -->
+<section class="w-full py-20 px-gutter-sm md:px-gutter lg:px-gutter-lg bg-surface" id="pilot">
+<div class="max-w-7xl mx-auto bg-primary rounded-3xl p-10 md:p-16 lg:p-20 text-on-primary shadow-2xl relative overflow-hidden">
+<!-- Decorative radial highlights -->
+<div class="absolute -top-24 -right-24 w-96 h-96 bg-secondary-container/15 rounded-full blur-3xl pointer-events-none"></div>
+<div class="relative z-10 max-w-3xl flex flex-col">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-secondary-container font-semibold mb-4">
+          Immediate Industrial Integration
+        </span>
+<h2 class="font-display text-display text-on-primary font-bold tracking-tight mb-6">
+          Stop Paying OEM Line-Stop Penalties.
+        </h2>
+<p class="font-body-lg text-body-lg text-on-primary-container leading-relaxed mb-10 max-w-2xl">
+          Bring autonomous predictive maintenance and 120ms CP-SAT dispatch recovery to your CNC machining bays before your next Tier-1 OEM audit cycle.
+        </p>
+<div class="flex flex-wrap items-center gap-5">
+<a class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-secondary text-on-secondary font-headline-sm text-headline-sm font-semibold shadow-lg hover:scale-105 transition-all" href="#">
+<span>Schedule Plant Floor Audit</span>
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</a>
+<a class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary-container text-on-primary font-headline-sm text-headline-sm font-medium hover:bg-surface-variant/20 transition-all" href="#">
+<span>Download Sample IATF 8D Report</span>
+<span class="material-symbols-outlined text-[18px]">download</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Scroll Progress Client Script -->
+<script>
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById('scroll-progress');
+      if (progressBar) {
+        progressBar.style.width = scrolled + '%';
+      }
+    });
+  </script>
+</div></main><footer class="w-full bg-surface-container-low pt-space-xl pb-16 mt-space-xl shadow-[0_1px_8px_rgba(0,0,0,0.02)]"><div class="max-w-7xl mx-auto px-gutter-sm md:px-gutter lg:px-gutter-lg"><div class="grid grid-cols-2 md:grid-cols-4 gap-gutter lg:gap-gutter-lg pb-14"><div class="flex flex-col gap-3"><span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider">Platform &amp; Algorithms</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="platform" href="#">High-Frequency Spindle Telemetry</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="causal-twin" href="#">Causal Kinematic Twins</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="platform" href="#">OR-Tools Schedule Optimizer</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="platform" href="#">Edge Micro-Inference Mesh</a></div><div class="flex flex-col gap-3"><span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider">OEM Standards &amp; Compliance</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="8d-compliance" href="#">IATF 16949 8D Remediation</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="8d-compliance" href="#">Automated Ishikawa Generation</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="8d-compliance" href="#">PPAP Level 3 Traceability</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="8d-compliance" href="#">ISO 26262 ASIL-D Audit Trails</a></div><div class="flex flex-col gap-3"><span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider">Industrial Case Studies</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="pithampur-case-study" href="#">Pithampur Tier-1 Axle Plant</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="pithampur-case-study" href="#">Chennai Engine Block Line</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="pithampur-case-study" href="#">Pune 5-Axis Defense Precision</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="roi-calculator" href="#">OEE Recovery Validation</a></div><div class="flex flex-col gap-3"><span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider">Company</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="platform" href="#">Mission &amp; Engineering Labs</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="live-control-tower" href="#">Live Mission Control</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="book-plant-pilot" href="#">Deployment Engineers</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="security-whitepaper" href="#">Zero-Trust Edge Security</a></div></div><div class="pt-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6"><div class="flex flex-col gap-1"><p class="font-body-sm text-body-sm text-on-surface-variant">© 2036 LinePulse Technologies Inc. Zero-hardware industrial intelligence for Bharat &amp; Global precision machining.</p><p class="font-code-md text-code-md text-outline">Proprietary Edge-to-CP-SAT telemetry mesh. Patented causal graph inference engine.</p></div><div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface-container-high shadow-sm"><span class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_12px_rgba(0,108,73,0.6)] animate-pulse"></span><span class="font-code-md text-code-md text-on-surface font-medium">All 482 Plant Gateways Operational (120ms CP-SAT Active)</span></div></div></div></footer></body></html>
+
+<!-- LinePulse AI — Plant Control Tower (Canvas-First) -->
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_dashboard" name="shell-type"/>
+<title>LinePulse AI - Causal Digital Twin</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow-x: hidden;
+      }
+    }
+    .font-mono-tabular {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: 'tnum' on, 'zero' on;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { stroke-dashoffset: 0; }
+      50% { stroke-dashoffset: -28; }
+    }
+    .animate-flow-dash {
+      stroke-dasharray: 8 6;
+      animation: pulseGlow 1.8s linear infinite;
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "secondary-fixed": "#6ffbbe",
+            "tertiary-container": "#001f26",
+            "on-tertiary-fixed-variant": "#004e5c",
+            "surface": "#f8f9ff",
+            "secondary-fixed-dim": "#4edea3",
+            "on-error-container": "#93000a",
+            "outline": "#76777d",
+            "tertiary-fixed-dim": "#4cd7f6",
+            "surface-variant": "#d9e3f6",
+            "surface-tint": "#585e6f",
+            "on-secondary": "#ffffff",
+            "on-primary": "#ffffff",
+            "on-primary-fixed-variant": "#404757",
+            "surface-bright": "#f8f9ff",
+            "on-surface-variant": "#45474c",
+            "primary-container": "#151b2a",
+            "on-primary-fixed": "#151b2a",
+            "primary": "#000000",
+            "error": "#ba1a1a",
+            "primary-fixed": "#dce2f6",
+            "error-container": "#ffdad6",
+            "background": "#f8f9ff",
+            "surface-container": "#e6eeff",
+            "secondary": "#006c49",
+            "surface-container-low": "#eff3ff",
+            "secondary-container": "#6cf8bb",
+            "on-tertiary": "#ffffff",
+            "surface-container-high": "#dfe9fc",
+            "primary-fixed-dim": "#c0c6da",
+            "on-secondary-container": "#00714d",
+            "on-primary-container": "#7d8496",
+            "on-secondary-fixed-variant": "#005236",
+            "tertiary-fixed": "#acedff",
+            "on-background": "#121c2a",
+            "surface-container-lowest": "#ffffff",
+            "on-error": "#ffffff",
+            "inverse-surface": "#273140",
+            "on-tertiary-fixed": "#001f26",
+            "surface-container-highest": "#d9e3f6",
+            "tertiary": "#000000",
+            "inverse-primary": "#c0c6da",
+            "inverse-on-surface": "#ebf1ff",
+            "surface-dim": "#d0daee",
+            "on-surface": "#121c2a",
+            "on-tertiary-container": "#0090a9",
+            "outline-variant": "#c6c6cc",
+            "on-secondary-fixed": "#002113"
+          },
+          fontFamily: {
+            display: ["Space Grotesk", "sans-serif"],
+            "headline-sm": ["Space Grotesk", "sans-serif"],
+            "headline-md": ["Space Grotesk", "sans-serif"],
+            "headline-lg": ["Space Grotesk", "sans-serif"],
+            "body-sm": ["Hanken Grotesk", "sans-serif"],
+            "body-md": ["Hanken Grotesk", "sans-serif"],
+            "body-lg": ["Hanken Grotesk", "sans-serif"],
+            "code-md": ["JetBrains Mono", "monospace"],
+            "code-lg": ["JetBrains Mono", "monospace"],
+            "label-caps": ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface font-body-md text-[14px] text-on-surface antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed min-h-screen flex flex-col">
+<!-- TOP HEADER BAR (Single slim row across full width) -->
+<header class="w-full h-16 bg-surface-container-lowest/90 backdrop-blur-xl border-b border-outline-variant/40 px-6 flex items-center justify-between z-50 shrink-0 sticky top-0">
+<!-- Left: LinePulse AI logo & Plant Context -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-xl bg-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-white text-[19px]">precision_manufacturing</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-sm text-[18px] font-bold tracking-tight text-primary">LinePulse</span>
+<span class="font-mono-tabular text-[11px] font-bold text-on-surface-variant uppercase tracking-wider bg-surface-container-low px-1.5 py-0.5 rounded">AI</span>
+</div>
+</div>
+<div class="h-4 w-px bg-outline-variant/50 hidden sm:block"></div>
+<div class="hidden sm:flex items-center gap-2 bg-surface-container-low/80 border border-outline-variant/30 px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-secondary text-[16px]">factory</span>
+<span class="text-[14px] font-medium text-on-surface">Pithampur Precision Unit-02</span>
+<span class="text-outline-variant text-[12px]">•</span>
+<span class="text-[14px] font-medium text-on-surface-variant">Line 4 (Fanuc + Haas)</span>
+</div>
+</div>
+<!-- Center: Segmented Pill View Toggle -->
+<div class="flex items-center bg-surface-container-low p-1 rounded-full border border-outline-variant/30">
+<button class="px-4 py-1.5 rounded-full bg-primary text-white text-[14px] font-semibold shadow-sm transition-all flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">hub</span>
+<span>Causal Twin Graph</span>
+</button>
+<button class="px-4 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface text-[14px] font-medium transition-all">
+        Gantt
+      </button>
+<button class="px-4 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface text-[14px] font-medium transition-all">
+        SCADA
+      </button>
+</div>
+<!-- Right: Live Indicator, KPI Pills, Profile -->
+<div class="flex items-center gap-3">
+<!-- Live Sync Indicator -->
+<div class="hidden md:flex items-center gap-2 bg-surface-container-low px-3 py-1 rounded-full border border-outline-variant/30">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+</span>
+<span class="font-mono-tabular text-[12px] font-semibold tracking-wider text-secondary uppercase">Gateway Sync</span>
+<span class="font-mono-tabular text-[12px] text-on-surface-variant">14:32 UTC</span>
+</div>
+<!-- KPI Pills -->
+<div class="hidden lg:flex items-center gap-2 bg-surface-container-low px-3 py-1 rounded-full border border-outline-variant/30">
+<span class="text-[13px] text-on-surface-variant font-medium">OEE</span>
+<span class="font-mono-tabular text-[14px] font-bold text-primary">94.8%</span>
+<span class="font-mono-tabular text-[12px] font-semibold text-secondary">(+1.4%)</span>
+</div>
+<div class="hidden xl:flex items-center gap-2 bg-surface-container-low px-3 py-1 rounded-full border border-outline-variant/30">
+<span class="text-[13px] text-on-surface-variant font-medium">OEM SLA</span>
+<span class="font-mono-tabular text-[14px] font-bold text-primary">100%</span>
+</div>
+<!-- Profile Icon -->
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white ring-2 ring-surface-container-high cursor-pointer shadow-sm">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+</div>
+</header>
+<!-- STRICT 2-COLUMN MAIN BODY (70% / 30% SPLIT) -->
+<main class="flex-1 w-full p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-[1920px] mx-auto min-h-0">
+<!-- MAIN CANVAS (70% width = col-span-8 or ~70% in 12-col / flex) -->
+<section class="lg:col-span-8 flex flex-col relative rounded-2xl border border-outline-variant/40 bg-surface-container-lowest shadow-[0_12px_36px_-6px_rgba(18,28,42,0.04)] overflow-hidden min-h-[740px]">
+<!-- Linear / Figma Style Subtle Dot Grid Canvas Background -->
+<div class="absolute inset-0 pointer-events-none opacity-40" style="background-image: radial-gradient(#76777d 1.1px, transparent 1.1px); background-size: 24px 24px;"></div>
+<!-- Canvas Header Meta -->
+<div class="relative z-10 px-8 pt-6 pb-2 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 bg-surface-container-low px-3 py-1 rounded-full border border-outline-variant/30">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-headline-sm text-[15px] font-semibold text-primary">Physical Fabric Topology</span>
+</div>
+<span class="font-mono-tabular text-[13px] text-on-surface-variant">Edge Ingest: <span class="font-semibold text-primary">&lt;2ms</span></span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-mono-tabular text-[12px] bg-secondary-container/40 text-on-secondary-container px-3 py-1 rounded-full font-semibold">
+            All 4 Workcells Active
+          </span>
+</div>
+</div>
+<!-- INTERACTIVE GRAPH STAGE (Left Machine Nodes + Center Flow Paths + Right Order Nodes) -->
+<div class="relative flex-1 w-full p-8 flex items-center justify-between my-auto">
+<!-- Flow Lines SVG Layer -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none z-0" preserveaspectratio="none" viewbox="0 0 1000 600">
+<defs>
+<lineargradient id="cyanRerouteGradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#4cd7f6"></stop>
+<stop offset="100%" stop-color="#0090a9"></stop>
+</lineargradient>
+<filter height="140%" id="glow" width="140%" x="-20%" y="-20%">
+<fegaussianblur result="blur" stddeviation="3"></fegaussianblur>
+<fecomposite in="SourceGraphic" in2="blur" operator="over"></fecomposite>
+</filter>
+</defs>
+<!-- 1. CNC-01 (Y=80) to Sona Comstar (Y=295): Subtle Smooth Grey Curve -->
+<path d="M 330 80 C 470 80, 520 295, 660 295" fill="none" stroke="#c6c6cc" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- 2. CNC-02 (Y=220) to Tata Motors EV (Y=115): Dashed Red / Crimson Hazard Line -->
+<path d="M 330 220 C 470 220, 520 115, 660 115" fill="none" opacity="0.75" stroke="#ba1a1a" stroke-dasharray="6 6" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- 3. CNC-03 (Y=360) to Tata Motors EV (Y=115): Luminous Smooth Cyan Reroute Curve -->
+<path class="animate-flow-dash" d="M 330 360 C 490 360, 500 115, 660 115" fill="none" filter="url(#glow)" stroke="url(#cyanRerouteGradient)" stroke-linecap="round" stroke-width="3.5"></path>
+<!-- 4. CNC-04 (Y=500) to Mahindra Axle (Y=475): Subtle Smooth Grey Curve -->
+<path d="M 330 500 C 470 500, 520 475, 660 475" fill="none" stroke="#c6c6cc" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+<!-- CENTER FLOATING BADGE OVER FLOW: Dynamic Reroute Indicator -->
+<div class="absolute left-1/2 top-[24%] -translate-x-1/2 z-20 pointer-events-none">
+<div class="bg-surface-container-lowest/95 backdrop-blur-md border border-tertiary-fixed-dim px-3.5 py-1.5 rounded-full shadow-[0_4px_16px_rgba(0,144,169,0.18)] flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-tertiary-container animate-pulse">bolt</span>
+<span class="font-mono-tabular text-[12px] font-bold text-on-tertiary-container tracking-tight whitespace-nowrap">
+              120ms CP-SAT Dynamic Reroute • ₹0 SLA Penalty
+            </span>
+</div>
+</div>
+<!-- HAZARD ANNOTATION BADGE (CNC-02 Drift Risk) -->
+<div class="absolute left-[48%] top-[40%] -translate-x-1/2 z-20 pointer-events-none">
+<div class="bg-error-container/95 backdrop-blur-md border border-error/30 text-on-error-container px-3 py-1 rounded-full shadow-sm flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-error">warning</span>
+<span class="font-mono-tabular text-[11px] font-bold uppercase tracking-wider">Spindle Wear Risk Intercepted</span>
+</div>
+</div>
+<!-- LEFT SIDE: 4 Sleek Horizontal CNC Machine Nodes (At least 48px vertical gap) -->
+<div class="relative z-10 flex flex-col gap-10 w-[310px] shrink-0">
+<!-- Node 1: CNC-01 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-4 shadow-[0_4px_16px_rgba(18,28,42,0.03)] hover:border-secondary transition-all">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-[16px] font-bold text-primary">CNC-01</span>
+<span class="text-[13px] text-on-surface-variant font-medium">(Fanuc Robodrill)</span>
+</div>
+<span class="font-mono-tabular text-[11px] font-bold px-2 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container uppercase">
+                Nominal
+              </span>
+</div>
+<div class="flex items-center gap-3 font-mono-tabular text-[13px] text-on-surface font-medium pt-1 border-t border-outline-variant/20">
+<span class="text-on-surface-variant">14,200 RPM</span>
+<span class="text-outline-variant">•</span>
+<span class="text-on-surface-variant">42.1 Nm</span>
+<span class="text-outline-variant">•</span>
+<span class="text-secondary font-semibold">Wear 34%</span>
+</div>
+</div>
+<!-- Node 2: CNC-02 (Alert / Drift with Pulsing Ring) -->
+<div class="bg-surface-container-lowest rounded-xl border-2 border-error/70 p-4 shadow-[0_6px_24px_rgba(186,26,26,0.12)] relative hover:border-error transition-all ring-4 ring-error/15" id="cnc02-node">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-[16px] font-bold text-error">CNC-02</span>
+<span class="text-[13px] text-on-surface-variant font-medium">(Haas VF-4SS)</span>
+</div>
+<span class="font-mono-tabular text-[11px] font-bold px-2 py-0.5 rounded-full bg-error-container text-on-error-container uppercase animate-pulse">
+                Spindle Drift
+              </span>
+</div>
+<div class="flex items-center gap-3 font-mono-tabular text-[13px] font-medium pt-1 border-t border-outline-variant/20">
+<span class="text-on-surface-variant">12,850 RPM</span>
+<span class="text-outline-variant">•</span>
+<span class="text-error font-bold">78.4 Nm</span>
+<span class="text-outline-variant">•</span>
+<span class="text-error font-bold">Wear 88%</span>
+</div>
+</div>
+<!-- Node 3: CNC-03 (Active Standby Reroute) -->
+<div class="bg-surface-container-lowest rounded-xl border-2 border-tertiary-fixed-dim p-4 shadow-[0_6px_20px_rgba(76,215,246,0.18)] hover:border-on-tertiary-container transition-all">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-[16px] font-bold text-primary">CNC-03</span>
+<span class="text-[13px] text-on-surface-variant font-medium">(Fanuc Robodrill)</span>
+</div>
+<span class="font-mono-tabular text-[11px] font-bold px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant uppercase">
+                Active Standby Reroute
+              </span>
+</div>
+<div class="flex items-center gap-3 font-mono-tabular text-[13px] font-medium pt-1 border-t border-outline-variant/20">
+<span class="text-on-surface-variant">14,500 RPM</span>
+<span class="text-outline-variant">•</span>
+<span class="text-on-surface-variant">38.6 Nm</span>
+<span class="text-outline-variant">•</span>
+<span class="text-on-tertiary-container font-semibold">Headroom 9.4%</span>
+</div>
+</div>
+<!-- Node 4: CNC-04 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-4 shadow-[0_4px_16px_rgba(18,28,42,0.03)] hover:border-secondary transition-all">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-[16px] font-bold text-primary">CNC-04</span>
+<span class="text-[13px] text-on-surface-variant font-medium">(Mazak VCN)</span>
+</div>
+<span class="font-mono-tabular text-[11px] font-bold px-2 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container uppercase">
+                Nominal
+              </span>
+</div>
+<div class="flex items-center gap-3 font-mono-tabular text-[13px] font-medium pt-1 border-t border-outline-variant/20">
+<span class="text-on-surface-variant">11,900 RPM</span>
+<span class="text-outline-variant">•</span>
+<span class="text-on-surface-variant">49.2 Nm</span>
+<span class="text-outline-variant">•</span>
+<span class="text-secondary font-semibold">Wear 51%</span>
+</div>
+</div>
+</div>
+<!-- RIGHT SIDE: 3 Spacious OEM Order Cards (Wide vertical spacing) -->
+<div class="relative z-10 flex flex-col gap-12 w-[310px] shrink-0">
+<!-- Order 1: Tata Motors EV -->
+<div class="bg-surface-container-lowest rounded-xl border-2 border-tertiary-fixed-dim p-4 shadow-[0_8px_24px_rgba(76,215,246,0.14)] hover:shadow-lg transition-all">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-mono-tabular text-[11px] font-bold bg-primary text-white px-2 py-0.5 rounded uppercase tracking-wider">
+                Priority SLA
+              </span>
+<span class="font-mono-tabular text-[13px] font-semibold text-on-tertiary-container">
+                Due 14:00
+              </span>
+</div>
+<h3 class="font-headline-sm text-[18px] font-bold text-primary tracking-tight">Tata Motors EV</h3>
+<p class="text-[14px] text-on-surface-variant mt-0.5">Motor Housing (420 pcs)</p>
+<div class="mt-2.5 pt-2 border-t border-outline-variant/20 flex items-center justify-between font-mono-tabular text-[12px]">
+<span class="text-error font-medium line-through opacity-70">₹1.8L/hr penalty</span>
+<span class="text-secondary font-bold bg-secondary-container/30 px-2 py-0.5 rounded">REROUTED TO CNC-03</span>
+</div>
+</div>
+<!-- Order 2: Sona Comstar -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-4 shadow-[0_4px_16px_rgba(18,28,42,0.03)] hover:shadow-md transition-all">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-mono-tabular text-[12px] text-on-surface-variant">Batch #8812</span>
+<span class="font-mono-tabular text-[13px] font-semibold text-on-surface-variant">Due 16:30</span>
+</div>
+<h3 class="font-headline-sm text-[18px] font-bold text-primary tracking-tight">Sona Comstar</h3>
+<p class="text-[14px] text-on-surface-variant mt-0.5">Gear Set 3-Speed (650 pcs)</p>
+<div class="mt-2.5 pt-2 border-t border-outline-variant/20 flex items-center justify-between font-mono-tabular text-[12px]">
+<span class="text-on-surface-variant">Assigned: CNC-01</span>
+<span class="text-secondary font-semibold">On Schedule</span>
+</div>
+</div>
+<!-- Order 3: Mahindra Axle -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-4 shadow-[0_4px_16px_rgba(18,28,42,0.03)] hover:shadow-md transition-all">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-mono-tabular text-[12px] text-on-surface-variant">Batch #4019</span>
+<span class="font-mono-tabular text-[13px] font-semibold text-on-surface-variant">Due 18:00</span>
+</div>
+<h3 class="font-headline-sm text-[18px] font-bold text-primary tracking-tight">Mahindra Axle</h3>
+<p class="text-[14px] text-on-surface-variant mt-0.5">Drive Spindle (300 pcs)</p>
+<div class="mt-2.5 pt-2 border-t border-outline-variant/20 flex items-center justify-between font-mono-tabular text-[12px]">
+<span class="text-on-surface-variant">Assigned: CNC-04</span>
+<span class="text-secondary font-semibold">On Schedule</span>
+</div>
+</div>
+</div>
+</div>
+<!-- FLOATING BOTTOM DOCK: Centered frosted glass pill dock -->
+<div class="relative z-30 pb-6 px-6 flex justify-center pointer-events-none">
+<div class="pointer-events-auto bg-surface-container-lowest/90 backdrop-blur-xl border border-outline-variant/50 px-5 py-2.5 rounded-full shadow-[0_16px_36px_-6px_rgba(18,28,42,0.12)] flex items-center gap-5">
+<!-- Zoom Controls -->
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-full bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface transition-all" title="Zoom Out">
+<span class="material-symbols-outlined text-[17px]">remove</span>
+</button>
+<button class="w-8 h-8 rounded-full bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface transition-all" title="Zoom In">
+<span class="material-symbols-outlined text-[17px]">add</span>
+</button>
+<button class="px-3 py-1 rounded-full bg-surface-container-low hover:bg-surface-container text-[13px] font-medium text-on-surface flex items-center gap-1 transition-all" title="Recenter View">
+<span class="material-symbols-outlined text-[15px]">center_focus_strong</span>
+<span>Recenter</span>
+</button>
+</div>
+<div class="h-4 w-px bg-outline-variant/40"></div>
+<!-- Primary Action Button (Warm Amber) -->
+<button class="bg-amber-500 hover:bg-amber-600 active:scale-95 text-primary-container px-4 py-1.5 rounded-full font-semibold text-[14px] shadow-sm flex items-center gap-1.5 transition-all" id="injectDriftBtn" onclick="toggleSimDrift()">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span>Inject Tool Wear Drift on CNC-02</span>
+</button>
+<div class="h-4 w-px bg-outline-variant/40"></div>
+<!-- Right Status Info -->
+<div class="font-mono-tabular text-[13px] text-on-surface-variant flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>CP-SAT Solver: <span class="text-primary font-bold">118ms</span> • Deterministic</span>
+</div>
+</div>
+</div>
+</section>
+<!-- RIGHT INSPECTOR PANEL (30% width, generous 28px padding) -->
+<aside class="lg:col-span-4 bg-surface-container-lowest rounded-2xl border border-outline-variant/40 p-[28px] shadow-[0_12px_36px_-6px_rgba(18,28,42,0.04)] flex flex-col justify-between h-full min-h-[740px]">
+<!-- Top Inspector Header & Tab Switcher -->
+<div class="flex flex-col gap-5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">smart_toy</span>
+<h2 class="font-headline-sm text-[20px] font-bold text-primary tracking-tight">Intelligence Inspector</h2>
+</div>
+<span class="font-mono-tabular text-[12px] font-semibold text-secondary bg-secondary-container/30 px-2.5 py-0.5 rounded-full">
+            Autonomous
+          </span>
+</div>
+<!-- Segmented 3-Tab Pill Switcher -->
+<div class="grid grid-cols-3 p-1 bg-surface-container-low rounded-xl border border-outline-variant/30 text-center">
+<button class="py-1.5 rounded-lg text-[14px] font-semibold transition-all bg-surface-container-lowest text-primary shadow-sm" id="tab-trace" onclick="switchTab('trace')">
+            Agent Trace
+          </button>
+<button class="py-1.5 rounded-lg text-[14px] font-medium text-on-surface-variant hover:text-on-surface transition-all" id="tab-shap" onclick="switchTab('shap')">
+            SHAP Cause
+          </button>
+<button class="py-1.5 rounded-lg text-[14px] font-medium text-on-surface-variant hover:text-on-surface transition-all" id="tab-audit" onclick="switchTab('audit')">
+            8D Audit
+          </button>
+</div>
+<!-- TAB CONTENT CONTAINER -->
+<div class="mt-2">
+<!-- TAB 1: Multi-Agent Trace (Default Active) -->
+<div class="flex flex-col gap-6" id="content-trace">
+<div class="flex items-center justify-between pb-1 border-b border-outline-variant/20">
+<span class="font-headline-sm text-[15px] font-semibold text-primary">Autonomous Reasoning Sequence</span>
+<span class="font-mono-tabular text-[12px] text-on-surface-variant">3 Agents Coordinated</span>
+</div>
+<!-- Trace Steps Timeline -->
+<div class="flex flex-col gap-5 relative">
+<!-- Step 1: Watcher Agent -->
+<div class="flex items-start gap-3.5 relative">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+</div>
+<div class="w-0.5 h-16 bg-surface-container-high my-1"></div>
+</div>
+<div class="flex-1 pt-0.5">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-[16px] font-bold text-primary">Watcher Agent</span>
+<span class="font-mono-tabular text-[12px] text-on-surface-variant font-medium bg-surface-container-low px-2 py-0.5 rounded-full">T-14m</span>
+</div>
+<p class="text-[14px] leading-relaxed text-on-surface-variant mt-1.5">
+                    Detected <span class="font-mono-tabular text-[13px] font-bold text-primary">0.124 mm/s²</span> harmonic drift on Haas CNC-02 spindle (<span class="font-mono-tabular text-[13px] font-bold text-primary">38 mins</span> before failure).
+                  </p>
+</div>
+</div>
+<!-- Step 2: Simulator Agent -->
+<div class="flex items-start gap-3.5 relative">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+</div>
+<div class="w-0.5 h-16 bg-surface-container-high my-1"></div>
+</div>
+<div class="flex-1 pt-0.5">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-[16px] font-bold text-primary">Simulator Agent</span>
+<span class="font-mono-tabular text-[12px] text-on-tertiary-container font-bold bg-tertiary-fixed/40 px-2 py-0.5 rounded-full">118ms</span>
+</div>
+<p class="text-[14px] leading-relaxed text-on-surface-variant mt-1.5">
+                    OR-Tools CP-SAT re-dispatched <span class="font-mono-tabular text-[13px] font-bold text-primary">420 billet</span> run to CNC-03 buffer with <span class="font-mono-tabular text-[13px] font-bold text-primary">zero</span> changeovers.
+                  </p>
+</div>
+</div>
+<!-- Step 3: Planner Agent -->
+<div class="flex items-start gap-3.5">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<div class="flex-1 pt-0.5">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-[16px] font-bold text-primary">Planner Agent</span>
+<span class="font-mono-tabular text-[12px] text-primary font-semibold bg-surface-container-low px-2 py-0.5 rounded-full">SAP S/4</span>
+</div>
+<p class="text-[14px] leading-relaxed text-on-surface-variant mt-1.5">
+                    Pushed schedule to ERP. Zero OEM line-stop debit penalty incurred.
+                  </p>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB 2: SHAP Feature Attribution (Hidden by default, activated via JS) -->
+<div class="hidden flex-col gap-4" id="content-shap">
+<div class="flex items-center justify-between pb-1 border-b border-outline-variant/20">
+<span class="font-headline-sm text-[15px] font-semibold text-primary">Root-Cause Attribution</span>
+<span class="font-mono-tabular text-[12px] text-error font-semibold">CNC-02 Spindle</span>
+</div>
+<!-- Features -->
+<div class="flex flex-col gap-3.5 pt-1">
+<div>
+<div class="flex justify-between text-[14px] mb-1">
+<span class="font-medium text-primary">Spindle Vibration RMS (Z-axis)</span>
+<span class="font-mono-tabular font-bold text-error">48%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full w-[48%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[14px] mb-1">
+<span class="font-medium text-primary">Spindle Torque Spike</span>
+<span class="font-mono-tabular font-bold text-on-tertiary-container">31%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden">
+<div class="bg-tertiary-fixed-dim h-full rounded-full w-[31%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[14px] mb-1">
+<span class="font-medium text-primary">Thermal Expansion Delta</span>
+<span class="font-mono-tabular font-bold text-on-surface-variant">14%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden">
+<div class="bg-outline h-full rounded-full w-[14%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[14px] mb-1">
+<span class="font-medium text-primary">Coolant Cavitation</span>
+<span class="font-mono-tabular font-bold text-on-surface-variant">7%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden">
+<div class="bg-outline-variant h-full rounded-full w-[7%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB 3: 8D Audit Details (Hidden by default) -->
+<div class="hidden flex-col gap-4" id="content-audit">
+<div class="flex items-center justify-between pb-1 border-b border-outline-variant/20">
+<span class="font-headline-sm text-[15px] font-semibold text-primary">Standardized 8D Report</span>
+<span class="font-mono-tabular text-[12px] text-secondary font-bold">READY</span>
+</div>
+<div class="bg-surface-container-low p-3.5 rounded-xl flex flex-col gap-2 text-[13px]">
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Containment Status:</span>
+<span class="font-semibold text-secondary">D3 Active (Re-routed)</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Root Cause (D4):</span>
+<span class="font-semibold text-primary">Bearing Micro-Pitting</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Corrective Action (D5):</span>
+<span class="font-semibold text-primary">Toolhead Swap at Shift End</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Pinned Action Area -->
+<div class="flex flex-col gap-4 pt-6 border-t border-outline-variant/30">
+<!-- IATF 16949 Compliance Badge with SHA-256 seal -->
+<div class="bg-surface-container-low border border-outline-variant/30 p-3.5 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-lg bg-secondary-container/50 flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[17px]">verified_user</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-[14px] font-bold text-primary">IATF 16949:2016</span>
+<span class="font-mono-tabular text-[10px] font-bold bg-secondary-container text-on-secondary-container px-1.5 py-0.2 rounded">Compliant</span>
+</div>
+<span class="font-mono-tabular text-[12px] text-on-surface-variant block">SHA-256: 4f9e...2036</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary text-[20px]">lock</span>
+</div>
+<!-- Large Solid Black Button -->
+<button class="w-full py-3.5 px-6 bg-primary hover:bg-inverse-surface active:scale-[0.99] text-white font-headline-sm text-[15px] font-semibold rounded-xl shadow-md transition-all flex items-center justify-center gap-2" onclick="downloadReport(this)">
+<span class="material-symbols-outlined text-[20px]">download</span>
+<span>Generate IATF 8D PDF</span>
+</button>
+</div>
+</aside>
+</main>
+<!-- Interactive Logic -->
+<script>
+    let driftInjected = false;
+
+    function toggleSimDrift() {
+      const node = document.getElementById('cnc02-node');
+      const btn = document.getElementById('injectDriftBtn');
+      driftInjected = !driftInjected;
+
+      if (driftInjected) {
+        node.classList.add('scale-[1.03]', 'ring-amber-500', 'ring-8');
+        btn.classList.remove('bg-amber-500', 'hover:bg-amber-600');
+        btn.classList.add('bg-zinc-800', 'hover:bg-zinc-900', 'text-white');
+        btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">restart_alt</span><span>Reset Telemetry Injection</span>';
+      } else {
+        node.classList.remove('scale-[1.03]', 'ring-amber-500', 'ring-8');
+        btn.classList.remove('bg-zinc-800', 'hover:bg-zinc-900', 'text-white');
+        btn.classList.add('bg-amber-500', 'hover:bg-amber-600', 'text-primary-container');
+        btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">bolt</span><span>Inject Tool Wear Drift on CNC-02</span>';
+      }
+    }
+
+    function switchTab(tab) {
+      // Buttons
+      const tabTrace = document.getElementById('tab-trace');
+      const tabShap = document.getElementById('tab-shap');
+      const tabAudit = document.getElementById('tab-audit');
+
+      // Contents
+      const contentTrace = document.getElementById('content-trace');
+      const contentShap = document.getElementById('content-shap');
+      const contentAudit = document.getElementById('content-audit');
+
+      const tabs = [tabTrace, tabShap, tabAudit];
+      tabs.forEach(t => {
+        t.className = 'py-1.5 rounded-lg text-[14px] font-medium text-on-surface-variant hover:text-on-surface transition-all';
+      });
+
+      contentTrace.classList.add('hidden');
+      contentTrace.classList.remove('flex');
+      contentShap.classList.add('hidden');
+      contentShap.classList.remove('flex');
+      contentAudit.classList.add('hidden');
+      contentAudit.classList.remove('flex');
+
+      if (tab === 'trace') {
+        tabTrace.className = 'py-1.5 rounded-lg text-[14px] font-semibold transition-all bg-surface-container-lowest text-primary shadow-sm';
+        contentTrace.classList.remove('hidden');
+        contentTrace.classList.add('flex');
+      } else if (tab === 'shap') {
+        tabShap.className = 'py-1.5 rounded-lg text-[14px] font-semibold transition-all bg-surface-container-lowest text-primary shadow-sm';
+        contentShap.classList.remove('hidden');
+        contentShap.classList.add('flex');
+      } else if (tab === 'audit') {
+        tabAudit.className = 'py-1.5 rounded-lg text-[14px] font-semibold transition-all bg-surface-container-lowest text-primary shadow-sm';
+        contentAudit.classList.remove('hidden');
+        contentAudit.classList.add('flex');
+      }
+    }
+
+    function downloadReport(btn) {
+      const original = btn.innerHTML;
+      btn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">refresh</span><span>Compiling 8D Audit Package...</span>';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        btn.innerHTML = '<span class="material-symbols-outlined text-[20px] text-secondary-fixed">check_circle</span><span>Dispatched to OEM ERP</span>';
+        setTimeout(() => {
+          btn.innerHTML = original;
+          btn.disabled = false;
+        }, 2200);
+      }, 1000);
+    }
+  </script>
+</body></html>

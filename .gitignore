@@ -1,0 +1,17 @@
+# Python / Backend
+backend/.venv/
+backend/__pycache__/
+**/__pycache__/
+*.pyc
+backend/linepulse.db
+backend/.env
+
+# Node / Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/.env*
+frontend/out/
+
+# OS / Editor
+.DS_Store
+*.log
