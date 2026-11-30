@@ -179,11 +179,13 @@ export function PricingAndCtaSection() {
                 </div>
 
                 <div className="flex items-baseline gap-2">
-                  <span className="text-4xl font-bold text-obsidian tracking-tight">
-                    ₹4,80,000
+                  <span className="text-4xl font-bold font-mono tabular-nums text-obsidian tracking-tight">
+                    {billingCycle === "annual" ? "₹4,80,000" : "₹49,500"}
                   </span>
                   <span className="text-base text-ink-secondary">
-                    / cluster / year
+                    {billingCycle === "annual"
+                      ? "/ cluster / year"
+                      : "/ cluster / month"}
                   </span>
                 </div>
 
@@ -358,7 +360,7 @@ export function PricingAndCtaSection() {
                 }}
                 className="flex flex-col gap-4"
               >
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center justify-between gap-2 pr-11">
                   <span className="font-mono text-sm text-emerald-deep uppercase font-semibold">
                     Zero-CapEx Onboarding
                   </span>

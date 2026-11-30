@@ -49,15 +49,21 @@ export function ControlTowerClient() {
   const [isGeneratingReport, setIsGeneratingReport] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const [tourOpen, setTourOpen] = useState(() => {
-    if (typeof window === "undefined") return false;
-    try {
-      return !window.localStorage.getItem("linepulse_control_tower_tour_v1");
-    } catch {
-      return false;
-    }
-  });
+  const [tourOpen, setTourOpen] = useState(false);
   const [tourStep, setTourStep] = useState(0);
+
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(() => {
+      try {
+        if (!window.localStorage.getItem("linepulse_control_tower_tour_v1")) {
+          setTourOpen(true);
+        }
+      } catch {
+        // Ignore storage errors in restricted environments
+      }
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, []);
 
   const handleCloseTour = useCallback(() => {
     setTourOpen(false);
@@ -90,7 +96,7 @@ export function ControlTowerClient() {
       setErrorMsg(
         err instanceof Error
           ? `FastAPI Twin Disconnected (${err.message})`
-          : "Unable to reach FastAPI backend at http://localhost:8000"
+          : `Unable to reach FastAPI backend at ${API_BASE}`
       );
     } finally {
       setIsLoading(false);
@@ -122,7 +128,7 @@ export function ControlTowerClient() {
         setErrorMsg(
           err instanceof Error
             ? `FastAPI Twin Disconnected (${err.message})`
-            : "Unable to reach FastAPI backend at http://localhost:8000"
+            : `Unable to reach FastAPI backend at ${API_BASE}`
         );
       } finally {
         if (active) setIsLoading(false);

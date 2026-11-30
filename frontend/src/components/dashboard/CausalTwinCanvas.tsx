@@ -2,7 +2,7 @@
 
 import "@xyflow/react/dist/style.css";
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import {
   Background,
   BackgroundVariant,
@@ -13,6 +13,7 @@ import {
   Handle,
   type Node,
   type NodeProps,
+  type OnNodesChange,
   Position,
   ReactFlow,
   ReactFlowProvider,
@@ -378,6 +379,39 @@ function CausalTwinInner({
   onScenarioChange,
 }: CausalTwinCanvasProps) {
   const { zoomIn, zoomOut, fitView } = useReactFlow();
+  const [nodeLayout, setNodeLayout] = useState<
+    Record<
+      string,
+      {
+        position?: { x: number; y: number };
+        measured?: { width?: number; height?: number };
+      }
+    >
+  >({});
+
+  const handleNodesChange: OnNodesChange<
+    Node<CncNodeData> | Node<OrderNodeData>
+  > = useCallback((changes) => {
+    setNodeLayout((prev) => {
+      let next: typeof prev | null = null;
+      for (const ch of changes) {
+        if (ch.type === "dimensions" && ch.dimensions) {
+          next = next ?? { ...prev };
+          next[ch.id] = {
+            ...next[ch.id],
+            measured: ch.dimensions,
+          };
+        } else if (ch.type === "position" && ch.position) {
+          next = next ?? { ...prev };
+          next[ch.id] = {
+            ...next[ch.id],
+            position: ch.position,
+          };
+        }
+      }
+      return next ?? prev;
+    });
+  }, []);
 
   const flaggedMachine = useMemo(
     () =>
@@ -393,18 +427,24 @@ function CausalTwinInner({
   const hazardSourceId = flaggedMachine?.machine_id ?? targetMachine;
 
   const { nodes, edges } = useMemo(() => {
-    const machineNodes: Node<CncNodeData>[] = machines.map((m, idx) => ({
-      id: m.machine_id,
-      type: "cncMachine",
-      position: { x: 30, y: 95 + idx * 105 },
-      data: {
-        machine: m,
-        personaMode,
-        selected: m.machine_id === selectedMachineId,
-        onSelect: onSelectMachine,
-      },
-      draggable: true,
-    }));
+    const machineNodes: Node<CncNodeData>[] = machines.map((m, idx) => {
+      const saved = nodeLayout[m.machine_id];
+      return {
+        id: m.machine_id,
+        type: "cncMachine",
+        position: saved?.position ?? { x: 30, y: 95 + idx * 105 },
+        initialWidth: 348,
+        initialHeight: 56,
+        ...(saved?.measured ? { measured: saved.measured } : {}),
+        data: {
+          machine: m,
+          personaMode,
+          selected: m.machine_id === selectedMachineId,
+          onSelect: onSelectMachine,
+        },
+        draggable: true,
+      };
+    });
 
     // Pick up to 3 distinct primary OEM orders, prioritizing rerouted orders so active reroutes are always visible
     const prioritizedTasks = driftActive
@@ -419,19 +459,26 @@ function CausalTwinInner({
         ]
       : tasks;
     const displayTasks = prioritizedTasks.slice(0, 3);
-    const orderNodes: Node<OrderNodeData>[] = displayTasks.map((t, idx) => ({
-      id: `order-${t.order_id}`,
-      type: "oemOrder",
-      position: { x: 560, y: 110 + idx * 135 },
-      data: {
-        task: t,
-        isRerouted:
-          driftActive &&
-          (reroutedOrders.includes(t.order_id) || t.status === "REROUTED"),
-        rerouteDestination: t.machine_id,
-      },
-      draggable: true,
-    }));
+    const orderNodes: Node<OrderNodeData>[] = displayTasks.map((t, idx) => {
+      const nodeId = `order-${t.order_id}`;
+      const saved = nodeLayout[nodeId];
+      return {
+        id: nodeId,
+        type: "oemOrder",
+        position: saved?.position ?? { x: 560, y: 110 + idx * 135 },
+        initialWidth: 348,
+        initialHeight: 56,
+        ...(saved?.measured ? { measured: saved.measured } : {}),
+        data: {
+          task: t,
+          isRerouted:
+            driftActive &&
+            (reroutedOrders.includes(t.order_id) || t.status === "REROUTED"),
+          rerouteDestination: t.machine_id,
+        },
+        draggable: true,
+      };
+    });
 
     const causalEdges: Edge<CausalEdgeData>[] = [];
     displayTasks.forEach((t) => {
@@ -480,6 +527,7 @@ function CausalTwinInner({
     selectedMachineId,
     onSelectMachine,
     hazardSourceId,
+    nodeLayout,
   ]);
 
   return (
@@ -553,6 +601,7 @@ function CausalTwinInner({
         <ReactFlow
           nodes={nodes}
           edges={edges}
+          onNodesChange={handleNodesChange}
           nodeTypes={nodeTypes}
           edgeTypes={edgeTypes}
           fitView
@@ -561,6 +610,7 @@ function CausalTwinInner({
           maxZoom={1.5}
           zoomOnScroll={true}
           preventScrolling={true}
+          onlyRenderVisibleElements={false}
           proOptions={{ hideAttribution: true }}
         >
           <Background

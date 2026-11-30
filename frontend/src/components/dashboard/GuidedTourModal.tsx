@@ -190,7 +190,7 @@ export function GuidedTourModal({
   if (!open) return null;
 
   const cardWidth = Math.min(420, viewport.width - 32);
-  const estimatedCardHeight = 320;
+  const estimatedCardHeight = 410;
   const margin = 18;
 
   const computeCardStyle = (): React.CSSProperties => {
@@ -242,6 +242,8 @@ export function GuidedTourModal({
       top: `${clampedTop}px`,
       left: `${clampedLeft}px`,
       width: `${cardWidth}px`,
+      maxHeight: "calc(100vh - 32px)",
+      overflowY: "auto",
     };
   };
 
