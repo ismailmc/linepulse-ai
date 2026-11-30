@@ -49,19 +49,15 @@ export function ControlTowerClient() {
   const [isGeneratingReport, setIsGeneratingReport] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const [tourOpen, setTourOpen] = useState(false);
-  const [tourStep, setTourStep] = useState(0);
-
-  useEffect(() => {
+  const [tourOpen, setTourOpen] = useState(() => {
+    if (typeof window === "undefined") return false;
     try {
-      const seen = window.localStorage.getItem("linepulse_control_tower_tour_v1");
-      if (!seen) {
-        setTourOpen(true);
-      }
+      return !window.localStorage.getItem("linepulse_control_tower_tour_v1");
     } catch {
-      // Ignore storage errors in restricted environments
+      return false;
     }
-  }, []);
+  });
+  const [tourStep, setTourStep] = useState(0);
 
   const handleCloseTour = useCallback(() => {
     setTourOpen(false);
@@ -134,7 +130,9 @@ export function ControlTowerClient() {
     };
 
     void poll();
-    void loadHistory();
+    fetchIncidentHistory()
+      .then((hist) => { if (active) setSavedReports(hist.reports_8d); })
+      .catch(() => {/* non-fatal */});
 
     try {
       eventSource = new EventSource(`${API_BASE}/api/twin/stream`);
@@ -169,7 +167,7 @@ export function ControlTowerClient() {
       eventSource?.close();
       if (pollTimer) clearInterval(pollTimer);
     };
-  }, [loadHistory]);
+  }, []);
 
   const handleToggleDrift = async () => {
     if (isSimulating) return;
@@ -182,8 +180,8 @@ export function ControlTowerClient() {
         scenario,
         reset: currentlyActive,
       });
-      setTransition(res.schedule_transition);
-      setReasoningTrace(res.reasoning_trace);
+      setTransition(res.drift_active ? res.schedule_transition : null);
+      setReasoningTrace(res.drift_active ? res.reasoning_trace : []);
       setTwinState((prev) => ({
         timestamp: res.timestamp,
         plant_id: prev?.plant_id ?? "PITHAMPUR-LINE-A",

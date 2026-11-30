@@ -144,6 +144,7 @@ export function PricingAndCtaSection() {
               <button
                 type="button"
                 onClick={() => {
+                  setSelectedPlan("MSME Line Edition");
                   setSubmitted(false);
                   setPilotModalOpen(true);
                 }}
@@ -206,6 +207,7 @@ export function PricingAndCtaSection() {
               <button
                 type="button"
                 onClick={() => {
+                  setSelectedPlan("Enterprise Cluster OS");
                   setSubmitted(false);
                   setPilotModalOpen(true);
                 }}

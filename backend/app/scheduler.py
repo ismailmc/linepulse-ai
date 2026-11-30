@@ -213,24 +213,28 @@ class CPSATScheduler:
 
         after_tasks: list[GanttTask] = []
         rerouted_orders: list[str] = []
-        destination_machine = "CNC-03"
+        destination_machine: str | None = None
         total_tardiness = 0
+        solved = status in (cp_model.OPTIMAL, cp_model.FEASIBLE)
 
         for order in DEFAULT_ORDERS:
             assigned_machine = order.default_machine
             start_min = 0
             end_min = order.duration_min
-            for (oid, m), pres in presence_vars.items():
-                if oid == order.order_id and solver.Value(pres) == 1:
-                    assigned_machine = m
-                    start_min = int(solver.Value(start_vars[(oid, m)]))
-                    end_min = int(solver.Value(end_vars[(oid, m)]))
-                    break
+            if solved:
+                for (oid, m), pres in presence_vars.items():
+                    if oid == order.order_id and solver.Value(pres) == 1:
+                        assigned_machine = m
+                        start_min = int(solver.Value(start_vars[(oid, m)]))
+                        end_min = int(solver.Value(end_vars[(oid, m)]))
+                        break
 
             was_rerouted = assigned_machine != order.default_machine
             if was_rerouted:
                 rerouted_orders.append(order.order_id)
-                destination_machine = assigned_machine
+                # Primary standby = the cell receiving work from the flagged machine
+                if destination_machine is None or order.default_machine == flagged_machine:
+                    destination_machine = assigned_machine
 
             total_tardiness += max(0, end_min - order.due_min)
             after_tasks.append(
@@ -268,7 +272,7 @@ class CPSATScheduler:
             after=after_snapshot,
             rerouted_orders=rerouted_orders,
             source_machine=flagged_machine,
-            destination_machine=destination_machine,
+            destination_machine=destination_machine or flagged_machine,
             solver_status=solver.StatusName(status),
             solver_latency_ms=latency_ms,
         )

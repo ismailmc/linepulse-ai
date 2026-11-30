@@ -227,7 +227,7 @@ export function GanttView({
           <>
             <ScheduleBoard
               title="Before Reroute (Baseline Threatened)"
-              badge="CNC-02 Degraded"
+              badge={`${transition.source_machine ?? "CNC-02"} Degraded`}
               badgeClass="bg-red-100 text-red-800"
               snapshot={transition.before}
               personaMode={personaMode}
@@ -245,7 +245,7 @@ export function GanttView({
             title="Active Production Schedule"
             badge={
               driftActive
-                ? "CNC-02 Isolated • Rerouted"
+                ? `${transition?.source_machine ?? "CNC-02"} Isolated • Rerouted`
                 : "All Workcells Nominal"
             }
             badgeClass={

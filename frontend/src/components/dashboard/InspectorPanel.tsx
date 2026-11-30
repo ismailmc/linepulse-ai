@@ -212,12 +212,12 @@ export function InspectorPanel({
               </span>
               <span
                 className={`font-mono text-[14px] font-bold ${
-                  driftActive && selectedMachine?.machine_id === "CNC-02"
+                  driftActive && (selectedMachine?.status === "CRITICAL" || selectedMachine?.status === "DRIFT_WARNING")
                     ? "text-[#EF4444]"
                     : "text-[#0F172A]"
                 }`}
               >
-                {selectedMachine?.machine_id ?? "CNC-02"} Spindle
+                {selectedMachine?.machine_id ?? "—"} Spindle
               </span>
             </div>
 

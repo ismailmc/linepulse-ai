@@ -379,6 +379,19 @@ function CausalTwinInner({
 }: CausalTwinCanvasProps) {
   const { zoomIn, zoomOut, fitView } = useReactFlow();
 
+  const flaggedMachine = useMemo(
+    () =>
+      machines.find(
+        (m) => m.status === "CRITICAL" || m.status === "DRIFT_WARNING"
+      ),
+    [machines]
+  );
+  const standbyMachine = useMemo(
+    () => machines.find((m) => m.status === "STANDBY_ACTIVE"),
+    [machines]
+  );
+  const hazardSourceId = flaggedMachine?.machine_id ?? targetMachine;
+
   const { nodes, edges } = useMemo(() => {
     const machineNodes: Node<CncNodeData>[] = machines.map((m, idx) => ({
       id: m.machine_id,
@@ -393,8 +406,19 @@ function CausalTwinInner({
       draggable: true,
     }));
 
-    // Pick up to 3 distinct primary OEM orders for clean Canvas-First readability
-    const displayTasks = tasks.slice(0, 3);
+    // Pick up to 3 distinct primary OEM orders, prioritizing rerouted orders so active reroutes are always visible
+    const prioritizedTasks = driftActive
+      ? [
+          ...tasks.filter(
+            (t) => reroutedOrders.includes(t.order_id) || t.status === "REROUTED"
+          ),
+          ...tasks.filter(
+            (t) =>
+              !reroutedOrders.includes(t.order_id) && t.status !== "REROUTED"
+          ),
+        ]
+      : tasks;
+    const displayTasks = prioritizedTasks.slice(0, 3);
     const orderNodes: Node<OrderNodeData>[] = displayTasks.map((t, idx) => ({
       id: `order-${t.order_id}`,
       type: "oemOrder",
@@ -416,15 +440,15 @@ function CausalTwinInner({
         (reroutedOrders.includes(t.order_id) || t.status === "REROUTED");
 
       if (isRerouted) {
-        // Dashed red hazard line from CNC-02
+        // Dashed red hazard line from isolated machine
         causalEdges.push({
-          id: `hazard-CNC-02-${t.order_id}`,
-          source: "CNC-02",
+          id: `hazard-${hazardSourceId}-${t.order_id}`,
+          source: hazardSourceId,
           target: `order-${t.order_id}`,
           type: "causalBezier",
           data: { variant: "hazard" },
         });
-        // Luminous cyan reroute curve from destination (e.g., CNC-03)
+        // Luminous cyan reroute curve from destination standby cell
         causalEdges.push({
           id: `reroute-${t.machine_id}-${t.order_id}`,
           source: t.machine_id,
@@ -455,6 +479,7 @@ function CausalTwinInner({
     personaMode,
     selectedMachineId,
     onSelectMachine,
+    hazardSourceId,
   ]);
 
   return (
@@ -510,7 +535,11 @@ function CausalTwinInner({
             }`}
           >
             {driftActive
-              ? "CNC-02 Isolated • Rerouted to CNC-03"
+              ? `${hazardSourceId} Isolated${
+                  standbyMachine
+                    ? ` • Rerouted to ${standbyMachine.machine_id}`
+                    : " • Rerouted"
+                }`
               : "All 4 Workcells Active"}
           </span>
         </div>

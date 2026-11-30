@@ -69,8 +69,11 @@ class TwinStateResponse(BaseModel):
     schedule: ScheduleSnapshot
 
 
+MachineId = Literal["CNC-01", "CNC-02", "CNC-03", "CNC-04"]
+
+
 class DriftInjectRequest(BaseModel):
-    target_machine: str = Field(default="CNC-02", description="Machine ID to inject drift on")
+    target_machine: MachineId = Field(default="CNC-02", description="Machine ID to inject drift on")
     scenario: Literal["OSF", "HDF", "PWF"] = Field(
         default="OSF",
         description="Failure scenario: OSF (Tool Wear/Overstrain), HDF (Thermal), PWF (Torque/Power)",
@@ -109,7 +112,7 @@ class DriftSimulationResponse(BaseModel):
 
 
 class EightDReportRequest(BaseModel):
-    machine_id: str = Field(default="CNC-02")
+    machine_id: MachineId = Field(default="CNC-02")
     incident_id: str = Field(default="8D-9214")
     include_latest_simulation: bool = Field(default=True)
 

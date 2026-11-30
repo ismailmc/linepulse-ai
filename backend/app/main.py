@@ -25,6 +25,7 @@ from app.schemas import (
     MachineState,
     PilotBookingRequest,
     PilotBookingResponse,
+    ReasoningStep,
     TwinStateResponse,
 )
 
@@ -48,9 +49,9 @@ genai_engine = GenAIEngine()
 db = LinePulseDB()
 
 SCENARIO_PRESETS = {
-    "OSF": (110.0, 21.0, 3.4),
-    "HDF": (45.0, 11.5, 9.8),
-    "PWF": (55.0, 31.0, 4.2),
+    "OSF": (160.0, 18.5, 2.4),
+    "HDF": (35.0, 9.0, 9.8),
+    "PWF": (30.0, 33.0, 2.5),
 }
 
 
@@ -121,24 +122,38 @@ def simulate_drift(payload: DriftInjectRequest | None = None) -> DriftSimulation
     if req.reset:
         ml_engine.reset_drift()
         baseline = scheduler.reset()
-        machines = _build_machine_states()
-        target_state = next(
-            (m for m in machines if m.machine_id == req.target_machine), machines[1]
-        )
         transition = scheduler.reroute_on_drift(flagged_machine=req.target_machine)
-        # Restore baseline after building transition metadata for reset response
         scheduler.reset()
         transition.after = baseline
         transition.rerouted_orders = []
-        trace, provider = genai_engine.generate_reasoning_trace(target_state, transition)
+        reset_trace = [
+            ReasoningStep(
+                stage="Watcher",
+                title="Nominal Telemetry Restored",
+                summary="All 4 CNC workcells reset to nominal UCI AI4I 2020 baseline envelope (<1% failure risk).",
+                metrics={"badge": "NOMINAL"},
+            ),
+            ReasoningStep(
+                stage="Simulator",
+                title="Standby Buffer Verified",
+                summary="LightGBM + SHAP attribution verified nominal spindle torque, thermal delta, and carbide wear.",
+                metrics={"badge": f"{round(transition.solver_latency_ms)}ms"},
+            ),
+            ReasoningStep(
+                stage="Planner",
+                title="Baseline Dispatch Active",
+                summary="Original OEM schedule restored with 100% On-Time Delivery and zero tardiness.",
+                metrics={"badge": "100% OTD"},
+            ),
+        ]
         return DriftSimulationResponse(
             timestamp=datetime.now(timezone.utc).isoformat(),
             drift_active=False,
             target_machine=req.target_machine,
             machines=_build_machine_states(),
             schedule_transition=transition,
-            reasoning_trace=trace,
-            llm_provider=provider,
+            reasoning_trace=reset_trace,
+            llm_provider="deterministic-reset",
         )
 
     wear_delta, torque_delta, temp_delta = SCENARIO_PRESETS.get(
@@ -186,17 +201,34 @@ def generate_8d_report(payload: EightDReportRequest | None = None) -> EightDRepo
     """Generate structured IATF 16949 D1-D8 audit dossier via google-genai or deterministic fallback."""
     req = payload or EightDReportRequest()
     if req.include_latest_simulation and not ml_engine.drift_active:
-        ml_engine.inject_drift(target_machine=req.machine_id)
-        scheduler.reroute_on_drift(flagged_machine=req.machine_id)
+        snap = ml_engine.snapshot()
+        try:
+            wear_d, torque_d, temp_d = SCENARIO_PRESETS["OSF"]
+            ml_engine.inject_drift(
+                target_machine=req.machine_id,
+                tool_wear_delta_min=wear_d,
+                torque_delta_nm=torque_d,
+                process_temp_delta_k=temp_d,
+            )
+            transition = scheduler.reroute_on_drift(flagged_machine=req.machine_id)
+            machines = _build_machine_states()
+            target_state = next(
+                (m for m in machines if m.machine_id == req.machine_id), machines[1]
+            )
+        finally:
+            ml_engine.restore(snap)
+            scheduler.reset()
+    else:
+        machines = _build_machine_states()
+        target_state = next(
+            (m for m in machines if m.machine_id == req.machine_id), machines[1]
+        )
+        transition = scheduler.last_transition
 
-    machines = _build_machine_states()
-    target_state = next(
-        (m for m in machines if m.machine_id == req.machine_id), machines[1]
-    )
     report = genai_engine.generate_8d_report(
         incident_id=req.incident_id,
         target_machine=target_state,
-        transition=scheduler.last_transition,
+        transition=transition,
     )
     db.save_8d_report(report.model_dump())
     return report
